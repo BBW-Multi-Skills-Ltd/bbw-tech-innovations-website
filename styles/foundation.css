@@ -4,7 +4,7 @@
   --bbw-surface:     #111113;
   --bbw-surface2:    #18181B;
   --bbw-fg:          #F0F0EE;
-  --bbw-muted:       #6B6B68;
+  --bbw-muted:       #8A8A87; /* was #6B6B68; lighter for 4.5:1 contrast on the dark background (owner-approved, Nov 2026) */
   --bbw-accent:      #2979FF;
   --bbw-accent-dim:  rgba(41,121,255,0.10);
   --bbw-border:      rgba(240,240,238,0.07);
