@@ -17,6 +17,9 @@ import { getIntakeOptions } from '@/lib/bbwflow/intake'
 import { featuredProjects } from '@/lib/featured-projects'
 import { getSiteContent } from '@/lib/site-content'
 import { SITE_URL } from '@/lib/site-url'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const structuredData = {
   '@context': 'https://schema.org',

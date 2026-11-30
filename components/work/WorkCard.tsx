@@ -11,12 +11,13 @@ import { getProjectPlatformLabel } from '@/lib/data/projects'
 import { projectTypeLabel } from '@/lib/featured-projects'
 import { hasApp, projectDevices, projectTypeOf } from '@/lib/project-types'
 import { LogoCover } from '@/components/projects/LogoCover'
+import { sizedImage } from '@/lib/cloudinary'
 
 /** The card image on a screen, or the project's drawn preview. */
 function Screen({ project, kind, image }: { project: Project; kind: 'phone' | 'desktop'; image: string | null }) {
   return image ? (
     // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded (Cloudinary or any URL)
-    <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+    <img src={sizedImage(image, 900)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
   ) : (
     <DrawnScreen project={project} kind={kind} />
   )

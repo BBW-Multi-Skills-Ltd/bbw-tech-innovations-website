@@ -40,7 +40,7 @@ export default function ThemeToggle({ dark, onToggle }: { dark: boolean; onToggl
   const stroke = dark ? 'rgba(240,240,238,0.09)' : 'rgba(10,10,11,0.1)'
 
   return (
-    <button type="button" onClick={pull} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Switch to light mode' : 'Switch to dark mode'} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px', display: 'flex', flexDirection: 'column', alignItems: 'center', outline: 'none', lineHeight: 0 }}>
+    <button type="button" onClick={pull} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Switch to light mode' : 'Switch to dark mode'} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px', display: 'flex', flexDirection: 'column', alignItems: 'center', lineHeight: 0 }}>
       <div className={`lamp-wrap${swinging ? ' swinging' : ''}`}>
         <svg width="30" height="62" viewBox="0 0 30 62" fill="none" aria-hidden="true" style={{ overflow: 'visible' }}>
           {!dark && <path d="M9 30 L4 55 L26 55 L21 30 Z" fill="rgba(255,220,80,0.07)" />}

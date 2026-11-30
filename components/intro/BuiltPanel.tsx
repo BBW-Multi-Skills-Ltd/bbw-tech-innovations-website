@@ -7,6 +7,7 @@ import { IntroPanel } from './IntroSlider'
 import Link from 'next/link'
 import { hasCaseStudy } from '@/lib/case-studies/data'
 import { LogoCover } from '@/components/projects/LogoCover'
+import { sizedImage } from '@/lib/cloudinary'
 
 /**
  * Panel 2: What we've built. Up to three featured projects (own products and
@@ -36,7 +37,7 @@ export function BuiltPanel({ projects }: { projects: Project[] }) {
                     <LogoCover logoUrl={project.logoUrl} accentColor={project.accentColor} name={project.name} />
                   ) : project.cardImageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded image (Cloudinary or any URL)
-                    <img src={project.cardImageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={sizedImage(project.cardImageUrl, 700)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                   ) : (
                     <div className="absolute inset-0 [&>div]:h-full">
                       {isPhone ? <PhonePreview {...project} /> : <BrowserPreview {...project} />}

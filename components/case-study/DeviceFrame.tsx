@@ -3,6 +3,7 @@ import { LaptopFrame } from '@/components/LaptopFrame'
 import { PhoneFrame } from '@/components/PhoneFrame'
 import { HeroLoop } from './HeroLoop'
 import { ScreenImage } from './ScreenImage'
+import { sizedImage } from '@/lib/cloudinary'
 
 export type FrameKind = 'phone' | 'desktop' | 'none'
 
@@ -55,6 +56,6 @@ export function DeviceFrame({
     <HeroLoop src={src} label={alt} className={`object-contain ${className}`} />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded mockup, size unknown
-    <img src={src} alt={alt} fetchPriority="high" className={`object-contain ${className}`} />
+    <img src={sizedImage(src, 1000)} alt={alt} fetchPriority="high" className={`object-contain ${className}`} />
   )
 }

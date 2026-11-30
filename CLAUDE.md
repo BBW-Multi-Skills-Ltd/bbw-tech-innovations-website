@@ -22,7 +22,7 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 3. **Three intro panels.** *Built (Nov 2026)*; waiting on the `is_featured` migration, see "The intro slides" below.
 4. **Case study pages.** *Done (Nov 2026)*, see "Case studies" below.
 5. Admin: case study editor with live preview (item 5). *Built (Nov 2026)*, see "Case study editor" below.
-6. Polish and launch (item 6).
+6. Polish and launch (item 6). *Prepared (Nov 2026)*, see "Launch preparation" below and docs/LAUNCH.md.
 
 ## Rules
 
@@ -120,6 +120,16 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 - Prompts for an AI agent (`lib/case-studies/agent-prompts.ts`, `AgentPrompts.tsx`): "Draft the case study" (agency layout, "we" voice, outcome headlines, business lines as [placeholders] unless real, no diagrams) and "Screenshots" (exact sizes and file names for the project's devices).
 - `hasCaseStudy` lives in `lib/case-studies/data-rules.ts` (shared by the site and the admin).
 
+### Launch preparation (Phase 7, Nov 2026)
+
+- **Journeys without screenshots** (`components/case-study/FlowJourney.tsx`): on the public page a journey with no images is a numbered list (`StepList`); once a step has an image the zigzag frames return, and a step still without one shows a small numbered marker. The admin editor passes `editor` → `emptyFrames` and keeps the empty numbered devices.
+- **Share images**: `lib/og.tsx` (next/og, fonts in `assets/fonts`: Fraunces 700 + italic, Outfit 400, JetBrains Mono 500; BBW mark from `public/logos/bbw-icon.svg`). `app/opengraph-image.tsx` + `twitter-image.tsx` (homepage, the site's own words) and `app/work/[slug]/opengraph-image.tsx` + `twitter-image.tsx` (name, tagline, the logo on its accent colour or the card image; Cloudinary images fetched as PNG/JPEG, never failing the card). Keep literal paths in `readFile(join(process.cwd(), '…'))` (a variadic helper makes Turbopack trace the whole project).
+- **SEO**: `app/sitemap.ts` (homepage, every live case study, privacy), `app/robots.ts` (disallows /admin, /cms, /dev, /diagrams); canonicals per page on `SITE_URL` (homepage's in `app/page.tsx`); Organization + WebSite JSON-LD on the homepage. `public/robots.txt` and `public/sitemap.xml` removed.
+- **Security headers** in `next.config.ts` `headers()`: CSP (Supabase from the env, Cloudinary, *.sentry.io, youtube-nocookie frames, any https image/video; frame-ancestors 'self' for the admin's phone preview), HSTS, nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy, COOP; X-Robots-Tag noindex on /admin and /dev. **Adding a new external service means adding it to the CSP.** /dev/* pages 404 in production.
+- **Performance**: the live 3D logo (three.js) loads on the first interaction (mouse move, scroll, key) or 6 s after load (`useHeroStart.ts`); the still render shows until then. Cloudinary images go through `sizedImage()` (`lib/cloudinary.ts`: f_auto, q_auto, width cap). Sentry loads on the first interaction or 10 s after load (`instrumentation-client.ts`). Favicon PNG fallback is `public/logos/bbw-icon-192.png` (+ apple-touch-icon), not the 806 KB bbwlogo.png (it delayed every page's first load).
+- **Keyboard**: `components/ui/useDialogFocus.ts` moves focus into a modal, traps Tab, returns focus on close (contact form, cookie preferences); Escape closes the mobile menu.
+- Lighthouse on this machine needs Chrome for Testing (the installed Chrome 158 gives NO_NAVSTART) and, when the CPU benchmark is under ~800, `--throttling.cpuSlowdownMultiplier=1` per Lighthouse's guidance. Verify real scores on PageSpeed Insights after deploying.
+- `vercel.json` sets `"framework": "nextjs"`. Launch steps: `docs/LAUNCH.md`.
+
 ### Other
 
-- Still static from the Vite site: `public/robots.txt`, `public/sitemap.xml` (Phase 6 replaces them).

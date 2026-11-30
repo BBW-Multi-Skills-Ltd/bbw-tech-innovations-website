@@ -19,16 +19,28 @@ const lineColor = "border-bbw-muted/45";
  * `device`: phone screens (9 × 19, Galaxy S10), laptop screens (16 × 10), or
  * both, switched by the Phone / Desktop toggle (JourneyDeviceToggle; CSS
  * `.journey-both` in globals.css shows one and sizes the screens for it).
+ *
+ * Missing screenshots (public page): a journey with no images at all is a
+ * clean numbered list (StepList); once a step has its image, the zigzag
+ * frames return, and a step still without one shows a small numbered marker,
+ * never an empty device. `emptyFrames` (the admin editor) keeps the empty
+ * numbered devices so it's clear what's missing.
  */
 export function FlowJourney({
   title,
   steps,
   device = "phone",
+  emptyFrames = false,
 }: {
   title: string;
   steps: FlowStep[];
   device?: "phone" | "desktop" | "both";
+  emptyFrames?: boolean;
 }) {
+  const hasImages = steps.some((step) =>
+    device === "desktop" ? realValue(step.imageUrl) : realValue(step.imageUrl) || (device === "both" && realValue(step.desktopImageUrl)),
+  );
+  if (!hasImages && !emptyFrames) return <StepList title={title} steps={steps} />;
   const sizes =
     device === "both"
       ? "journey-both"
@@ -52,14 +64,14 @@ export function FlowJourney({
                 {device === "both" ? (
                   <>
                     <div className="jd-phone">
-                      <Screen src={step.imageUrl} caption={step.caption} index={i} desktop={false} />
+                      <Screen src={step.imageUrl} caption={step.caption} index={i} desktop={false} emptyFrames={emptyFrames} />
                     </div>
                     <div className="jd-desktop">
-                      <Screen src={step.desktopImageUrl ?? ""} caption={step.caption} index={i} desktop />
+                      <Screen src={step.desktopImageUrl ?? ""} caption={step.caption} index={i} desktop emptyFrames={emptyFrames} />
                     </div>
                   </>
                 ) : (
-                  <Screen src={step.imageUrl} caption={step.caption} index={i} desktop={device === "desktop"} />
+                  <Screen src={step.imageUrl} caption={step.caption} index={i} desktop={device === "desktop"} emptyFrames={emptyFrames} />
                 )}
               </div>
               <div className={right ? "min-[768px]:order-1 min-[768px]:pr-10 min-[768px]:text-right" : "min-[768px]:pl-10"}>
@@ -80,7 +92,36 @@ export function FlowJourney({
   );
 }
 
-function Screen({ src, caption, index, desktop }: { src: string; caption: string; index: number; desktop: boolean }) {
+/** The journey before any screenshots exist: the steps as a clean numbered list. */
+function StepList({ title, steps }: { title: string; steps: FlowStep[] }) {
+  return (
+    <ol aria-label={`${title}: steps`} className="mt-10 grid max-w-[920px] gap-x-10 gap-y-8 min-[768px]:grid-cols-2">
+      {steps.map((step, i) => (
+        <li key={i}>
+          <Reveal index={i} className="flex gap-5 border-t border-bbw-border pt-5">
+            <span className="font-mono text-[13px] tracking-[0.14em] text-bbw-accent">{num(i)}</span>
+            <div>
+              <p className="font-display text-[clamp(20px,1.9vw,26px)] leading-[1.15] font-bold tracking-[-0.015em] text-balance text-bbw-fg">{step.caption}</p>
+              {step.text ? <p className="mt-2 max-w-[44ch] text-[15px] leading-relaxed text-bbw-fg/80">{step.text}</p> : null}
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Screen({ src, caption, index, desktop, emptyFrames }: { src: string; caption: string; index: number; desktop: boolean; emptyFrames: boolean }) {
+  // Public page: no empty device for a step without its screenshot, just its number (the lines still meet in the middle).
+  if (!realValue(src) && !emptyFrames) {
+    return (
+      <span aria-hidden className="flex w-(--mw) justify-center min-[768px]:w-(--sw)">
+        <span className="flex size-14 items-center justify-center rounded-full border border-bbw-border-hi bg-bbw-surface font-mono text-[14px] tracking-[0.1em] text-bbw-accent">
+          {num(index)}
+        </span>
+      </span>
+    );
+  }
   const content = realValue(src) ? (
     <ScreenImage src={src} alt={caption} />
   ) : (

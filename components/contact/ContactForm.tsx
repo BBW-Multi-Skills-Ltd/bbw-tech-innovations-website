@@ -3,6 +3,7 @@ import { startProject, type StartProjectField } from '@/app/actions/start-projec
 import ContactHeader from '@/components/contact/ContactHeader'
 import ContactSuccess from '@/components/contact/ContactSuccess'
 import { ProjectMessageField, SelectField, TextField } from '@/components/contact/StartProjectFields'
+import { useDialogFocus } from '@/components/ui/useDialogFocus'
 import type { IntakeOptions } from '@/lib/bbwflow/options'
 
 interface ContactFormProps { open: boolean; onClose: () => void; options: IntakeOptions }
@@ -30,6 +31,8 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [trap, setTrap] = useState('')
   const submissionKey = useRef<string | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, open)
 
   const handleClose = useCallback(() => {
     setValues(empty); setErrors({}); setFormError(''); setSent(null); submissionKey.current = null
@@ -85,7 +88,7 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="contact-title" style={{ position: 'fixed', inset: 0, zIndex: 500, background: 'color-mix(in srgb, var(--bbw-bg) 96%, transparent)', backdropFilter: 'blur(24px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="contact-title" style={{ position: 'fixed', inset: 0, zIndex: 500, background: 'color-mix(in srgb, var(--bbw-bg) 96%, transparent)', backdropFilter: 'blur(24px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(41,121,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(41,121,255,0.03) 1px, transparent 1px)', backgroundSize: '48px 48px', pointerEvents: 'none' }} />
       <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
         <ContactHeader onClose={handleClose} />

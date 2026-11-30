@@ -32,9 +32,12 @@ export const metadata: Metadata = {
     template: '%s | BBW Tech Innovations',
   },
   description,
-  alternates: { canonical: '/' },
-  // Sharp vector favicon; the PNG for browsers without SVG favicons.
-  icons: { icon: [{ url: '/logos/bbw-icon.svg', type: 'image/svg+xml' }, { url: '/logos/bbwlogo.png', type: 'image/png' }] },
+  // Canonical URLs are set per page (homepage, privacy, case studies), all on SITE_URL.
+  // Small PNG fallbacks (rendered from bbw-icon.svg): the 806 KB bbwlogo.png here slowed every page's first load.
+  icons: {
+    icon: [{ url: '/logos/bbw-icon.svg', type: 'image/svg+xml' }, { url: '/logos/bbw-icon-192.png', type: 'image/png', sizes: '192x192' }],
+    apple: [{ url: '/logos/apple-touch-icon.png', sizes: '180x180' }],
+  },
   openGraph: {
     type: 'website',
     url: '/',
@@ -42,13 +45,12 @@ export const metadata: Metadata = {
     locale: 'en_NG',
     title: 'BBW Tech Innovations',
     description: shareDescription,
-    images: [{ url: '/social/bbw-tech-innovations-og.png', width: 1200, height: 630, alt: 'BBW Tech Innovations — Digital products built for what’s next.' }],
+    // Images: app/opengraph-image.tsx (and one per case study).
   },
   twitter: {
     card: 'summary_large_image',
     title: 'BBW Tech Innovations',
     description: shareDescription,
-    images: ['/social/bbw-tech-innovations-og.png'],
   },
 }
 

@@ -270,7 +270,7 @@ export function CaseStudyStudio({ project, onClose }: { project: Project; onClos
             {sections.map((section, i) => (
               <section key={section.id ?? `intro-${i}`} className={sectionClass(i)}>
                 {section.blocks.map((block, j) => {
-                  const content = <CaseStudyBlock block={block} section={j === 0 ? (section.id ? true : 'intro') : false} devices={devices} />
+                  const content = <CaseStudyBlock block={block} section={j === 0 ? (section.id ? true : 'intro') : false} devices={devices} editor />
                   return hasRows ? wrap(block, content) : <div key={block.id} className="pointer-events-none">{content}</div>
                 })}
               </section>

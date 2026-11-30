@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { sizedImage } from '@/lib/cloudinary'
 
 /** The video id from a YouTube link (watch, youtu.be, shorts or embed), else null. */
 function youTubeId(url: string) {
@@ -51,7 +52,7 @@ export function DemoVideo({ url, poster, title, fill = false }: { url: string; p
     <button type="button" onClick={() => setPlaying(true)} className={`group ${fill ? 'absolute inset-0' : 'relative block aspect-video w-full'} cursor-pointer overflow-hidden border-none bg-black p-0`} aria-label={`Play: ${title}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- poster from the admin or YouTube */}
       <img
-        src={poster ?? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`}
+        src={sizedImage(poster, 1200) ?? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`}
         alt=""
         loading="lazy"
         className="size-full object-cover opacity-90 transition-opacity duration-300 ease-soft group-hover:opacity-100"

@@ -14,7 +14,7 @@ function parseHex(color: string): Rgb | null {
 }
 
 const mix = (a: Rgb, b: Rgb, amount: number): Rgb => a.map((v, i) => Math.round(v + (b[i] - v) * amount)) as Rgb
-const css = ([r, g, b]: Rgb) => `rgb(${r} ${g} ${b})`
+const css = ([r, g, b]: Rgb) => `rgb(${r}, ${g}, ${b})`
 const WHITE: Rgb = [255, 255, 255]
 const BLACK: Rgb = [0, 0, 0]
 

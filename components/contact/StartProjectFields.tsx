@@ -3,7 +3,7 @@ import type { IntakeOption } from '@/lib/bbwflow/options'
 
 /** The "Start a project" form's fields, in the contact form's look (labels in mono caps, underlined inputs). */
 const labelClass = 'mb-0.5 block font-mono text-[10px] tracking-[0.15em] text-bbw-muted uppercase'
-const inputClass = 'w-full border-0 border-b bg-transparent py-3.5 font-sans text-[15px] text-bbw-fg outline-none transition-colors focus:border-bbw-accent'
+const inputClass = 'w-full border-0 border-b bg-transparent py-3.5 font-sans text-[15px] text-bbw-fg outline-none transition-[border-color,box-shadow] focus:border-bbw-accent focus:shadow-[0_1px_0_0_var(--bbw-accent)]'
 const lineClass = (error?: string) => (error ? 'border-[#ef4444]' : 'border-bbw-border-hi')
 
 export function FieldError({ id, message }: { id: string; message?: string }) {
@@ -90,7 +90,7 @@ export function ProjectMessageField({ value, onChange, error }: { value: string;
         placeholder="Tell us about your business, the problem you're solving, and what you need built…"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full resize-y rounded-md border bg-bbw-surface p-3.5 font-sans text-sm leading-[1.6] text-bbw-fg outline-none transition-colors focus:border-bbw-accent ${error ? 'border-[#ef4444]' : 'border-bbw-border-hi'}`}
+        className={`w-full resize-y rounded-md border bg-bbw-surface p-3.5 font-sans text-sm leading-[1.6] text-bbw-fg outline-none transition-[border-color,box-shadow] focus:border-bbw-accent focus:shadow-[0_0_0_1px_var(--bbw-accent)] ${error ? 'border-[#ef4444]' : 'border-bbw-border-hi'}`}
       />
       <FieldError id={errorId} message={error} />
     </label>

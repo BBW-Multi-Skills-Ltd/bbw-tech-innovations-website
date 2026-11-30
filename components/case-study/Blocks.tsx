@@ -13,6 +13,7 @@ import { FlowJourney } from './FlowJourney'
 import { JourneyDeviceToggle } from './JourneyDeviceToggle'
 import { QrCode } from './QrCode'
 import { Inline, RichText } from './RichText'
+import { sizedImage } from '@/lib/cloudinary'
 
 // The case study blocks (ported from the portfolio, in BBW's brand).
 
@@ -55,7 +56,8 @@ function Heading({ text, section }: { text: string; section: SectionRole }) {
   return <Tag className="mb-6 font-display text-[clamp(24px,2.4vw,34px)] leading-[1.08] font-bold tracking-[-0.02em] text-balance text-bbw-fg">{shown}</Tag>
 }
 
-export function CaseStudyBlock({ block, section, devices = PHONE_ONLY, lazyDiagrams = false }: { block: Block; section: SectionRole; devices?: Devices; lazyDiagrams?: boolean }) {
+/** `editor` (the admin): journeys keep empty numbered frames for steps without screenshots. */
+export function CaseStudyBlock({ block, section, devices = PHONE_ONLY, lazyDiagrams = false, editor = false }: { block: Block; section: SectionRole; devices?: Devices; lazyDiagrams?: boolean; editor?: boolean }) {
   switch (block.type) {
     case 'cover':
       return null // rendered by the page header
@@ -68,7 +70,7 @@ export function CaseStudyBlock({ block, section, devices = PHONE_ONLY, lazyDiagr
     case 'groups':
       return <GroupsBlock data={block.data} section={section} />
     case 'flow':
-      return <FlowBlock data={block.data} section={section} device={devices.journeys} />
+      return <FlowBlock data={block.data} section={section} device={devices.journeys} emptyFrames={editor} />
     case 'video':
       return <VideoBlock data={block.data} section={section} devices={devices} />
     case 'stack_table':
@@ -91,7 +93,7 @@ export function CaseStudyBlock({ block, section, devices = PHONE_ONLY, lazyDiagr
 function Shot({ src, alt, fallback }: { src: string | null; alt: string; fallback?: ReactNode }) {
   if (!src) return <>{fallback}</>
   // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded (Cloudinary or any URL)
-  return <img src={src} alt={alt} fetchPriority="high" className="absolute inset-0 size-full object-cover object-top" />
+  return <img src={sizedImage(src, 1000)} alt={alt} fetchPriority="high" className="absolute inset-0 size-full object-cover object-top" />
 }
 
 /**
@@ -363,7 +365,7 @@ function GroupsReadThrough({ data, section }: { data: BlockData['groups']; secti
   )
 }
 
-function FlowBlock({ data, section, device }: { data: BlockData['flow']; section: SectionRole; device: Devices['journeys'] }) {
+function FlowBlock({ data, section, device, emptyFrames }: { data: BlockData['flow']; section: SectionRole; device: Devices['journeys']; emptyFrames: boolean }) {
   if (!data.steps.length) return null
   return (
     <div>
@@ -374,7 +376,7 @@ function FlowBlock({ data, section, device }: { data: BlockData['flow']; section
         {data.intro ? <p className={`mt-4 max-w-[60ch] ${bodyText}`}>{data.intro}</p> : null}
         {device === 'both' ? <JourneyDeviceToggle /> : null}
       </Reveal>
-      <FlowJourney title={data.title} steps={data.steps} device={device} />
+      <FlowJourney title={data.title} steps={data.steps} device={device} emptyFrames={emptyFrames} />
       {data.note ? <p className="mt-10 max-w-[65ch] text-[15px] leading-relaxed text-bbw-muted">{data.note}</p> : null}
       {data.business?.trim() ? (
         // BBW: what the feature meant for the business: a real result, or a visible [placeholder].
@@ -498,7 +500,7 @@ function GalleryBlock({ data, section }: { data: BlockData['gallery']; section: 
           <Reveal as="li" key={image.url} index={i % 2}>
             <figure className={`overflow-hidden ${tile}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded, size unknown */}
-              <img src={image.url} alt={image.caption || ''} loading="lazy" className="w-full" />
+              <img src={sizedImage(image.url, 1400)} alt={image.caption || ''} loading="lazy" className="w-full" />
               {image.caption ? <figcaption className="p-4 text-[14px] text-bbw-muted">{image.caption}</figcaption> : null}
             </figure>
           </Reveal>
