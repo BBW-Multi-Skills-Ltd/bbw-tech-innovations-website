@@ -13,6 +13,7 @@ import ProcessManager from '@/components/admin/ProcessManager'
 import TechnologyManager from '@/components/admin/TechnologyManager'
 import PrivacyPolicyManager from '@/components/admin/PrivacyPolicyManager'
 import CompanyDetailsManager from '@/components/admin/CompanyDetailsManager'
+import PackagesManager from '@/components/admin/PackagesManager'
 
 const report = (task: Promise<void>, success: string, onSaved: (message: string) => void) => {
   void task.then(() => onSaved(success)).catch(error => onSaved(error instanceof Error ? error.message : 'Could not save. Check your connection and try again.'))
@@ -23,6 +24,7 @@ export default function AdminContent({ tab, data, onSaved, identity, onNavigate 
   if (tab === 'account') return <AccountSettings identity={identity} />
   if (tab === 'team') return <TeamManager onSaved={onSaved} />
   if (tab === 'enquiries') return <EnquiriesManager onSaved={onSaved} />
+  if (tab === 'packages') return <PackagesManager onSaved={onSaved} />
   if (tab === 'apps') return <ProjectManager items={data.apps} type="app" isWork={false} onUpsert={project => report(data.persistProject(project), 'App saved to Supabase.', onSaved)} onToggleVisibility={project => report(data.persistProjectVisibility(project.id, project.isPublished === false), project.isPublished === false ? 'App is visible in the marketplace.' : 'App hidden from the marketplace.', onSaved)} onDelete={id => report(data.deleteProject(id), 'App deleted.', onSaved)} />
   if (tab === 'websites') return <ProjectManager items={data.websites} type="website" isWork={false} onUpsert={project => report(data.persistProject(project), 'Website saved to Supabase.', onSaved)} onToggleVisibility={project => report(data.persistProjectVisibility(project.id, project.isPublished === false), project.isPublished === false ? 'Website is visible in the marketplace.' : 'Website hidden from the marketplace.', onSaved)} onDelete={id => report(data.deleteProject(id), 'Website deleted.', onSaved)} />
   if (tab === 'works') return <ProjectManager items={data.works} type="website" isWork onUpsert={project => report(data.persistProject(project), 'Client work saved to Supabase.', onSaved)} onToggleVisibility={project => report(data.persistProjectVisibility(project.id, project.isPublished === false), project.isPublished === false ? 'Client work is visible in the marketplace.' : 'Client work hidden from the marketplace.', onSaved)} onDelete={id => report(data.deleteProject(id), 'Client work deleted.', onSaved)} />

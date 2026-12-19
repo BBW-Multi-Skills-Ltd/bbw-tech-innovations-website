@@ -1,4 +1,5 @@
 import { adminClient, clean, corsHeaders, notifyEnquiry, reply } from '../_shared/enquiries.ts'
+import { pushNewEnquiry } from '../_shared/push.ts'
 
 Deno.serve(async request => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -16,7 +17,11 @@ Deno.serve(async request => {
       console.error('Message enquiry insert failed', { code: error.code, message: error.message, details: error.details })
       return reply({ error: 'Could not save enquiry.' }, 500)
     }
-    try { await notifyEnquiry({ name, email, phone, message, video: false }) } catch { /* Enquiry remains safely stored for the CMS. */ }
+    // Email and push in parallel; neither can fail the enquiry (it's already stored for the CMS).
+    await Promise.all([
+      notifyEnquiry({ name, email, phone, message, video: false }).catch(() => undefined),
+      pushNewEnquiry(name),
+    ])
     return reply({ ok: true })
   }
   if (body?.kind !== 'video' || !Number.isFinite(body?.videoSize) || body.videoSize <= 0 || body.videoSize > 104857600) return reply({ error: 'Video must be under 100 MB.' }, 400)

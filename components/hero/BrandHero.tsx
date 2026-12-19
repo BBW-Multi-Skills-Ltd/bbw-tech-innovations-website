@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { useCallback, useRef, useState } from 'react'
 import { InlineScript } from '@/components/InlineScript'
 import { StartProjectButton } from '@/components/home/SiteActions'
+import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { FlatLogo } from '@/components/logo3d/FlatLogo'
 import { SceneBoundary } from '@/components/logo3d/SceneBoundary'
 import { StillLogo } from '@/components/logo3d/StillLogo'
@@ -24,7 +25,8 @@ const GREETINGS = ['Hello!', 'Hi there!', 'Welcome to BBW Tech!', 'Let’s build
  * Built like the portfolio's GuideHero. The walk is in useLogoWalk, the
  * start-up in useHeroStart.
  */
-export default function BrandHero() {
+/** `whatsapp`: the wa.me link from Company details, or null (no button). */
+export default function BrandHero({ whatsapp = null }: { whatsapp?: string | null }) {
   const section = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const { introIn, load3D, noWebGL, onScreen } = useHeroStart(section)
@@ -131,9 +133,11 @@ export default function BrandHero() {
               We build websites, applications, SaaS products, and intelligent digital systems for businesses ready to grow.
             </p>
           </div>
-          <div className="gh-rise flex shrink-0 gap-2.5 min-[400px]:gap-3">
+          <div className="gh-rise flex shrink-0 flex-wrap gap-2.5 min-[400px]:gap-3 min-[640px]:flex-nowrap">
             <StartProjectButton className="btn-primary flex-1 justify-center whitespace-nowrap px-5 min-[640px]:flex-none min-[640px]:px-7" />
             <a href="#work" className="btn-ghost flex-1 justify-center whitespace-nowrap px-5 min-[640px]:flex-none min-[640px]:px-7">Our Work</a>
+            {/* Phones: its own full-width row under the two buttons. */}
+            <WhatsAppButton href={whatsapp} className="btn-ghost basis-full justify-center whitespace-nowrap px-5 min-[640px]:basis-auto min-[640px]:px-7" />
           </div>
         </div>
       </div>

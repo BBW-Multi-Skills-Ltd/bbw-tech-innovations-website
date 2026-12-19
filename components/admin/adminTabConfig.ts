@@ -1,4 +1,4 @@
-export type AdminTab = 'home' | 'apps' | 'websites' | 'works' | 'marquee' | 'process' | 'technology' | 'business-arms' | 'privacy' | 'enquiries' | 'team' | 'account' | 'social' | 'company'
+export type AdminTab = 'home' | 'apps' | 'websites' | 'works' | 'marquee' | 'process' | 'technology' | 'business-arms' | 'privacy' | 'enquiries' | 'team' | 'account' | 'social' | 'company' | 'packages'
 
 export interface AdminNavItem {
   id: AdminTab
@@ -13,6 +13,7 @@ export const ADMIN_NAVIGATION: { label?: string; items: AdminNavItem[] }[] = [
     { id: 'apps', label: 'Product apps' },
     { id: 'websites', label: 'Product websites' },
     { id: 'works', label: 'Client work' },
+    { id: 'packages', label: 'Packages' },
   ] },
   { label: 'Marketplace', items: [
     { id: 'marquee', label: 'Scrolling strip' },

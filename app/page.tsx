@@ -7,6 +7,8 @@ import { WorkTogetherPanel } from '@/components/intro/WorkTogetherPanel'
 import Footer from '@/components/layout/Footer'
 import AboutSection from '@/components/sections/AboutSection'
 import CallToActionSection from '@/components/sections/CallToActionSection'
+import PackagesSection from '@/components/sections/PackagesSection'
+import { whatsappLink } from '@/lib/whatsapp'
 import ProblemSection from '@/components/sections/ProblemSection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import SolutionsSection from '@/components/sections/SolutionsSection'
@@ -36,13 +38,14 @@ const structuredData = {
 }
 
 export default async function HomePage() {
-  const [{ apps, websites, works, businessArms, marqueeItems, socialLinks, processSteps, technologies, companyDetails }, intakeOptions] = await Promise.all([getSiteContent(), getIntakeOptions()])
+  const [{ apps, websites, works, businessArms, marqueeItems, socialLinks, processSteps, technologies, companyDetails, packages }, intakeOptions] = await Promise.all([getSiteContent(), getIntakeOptions()])
+  const whatsapp = whatsappLink(companyDetails.whatsapp)
 
   return (
     <HomeShell intakeOptions={intakeOptions}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <main>
-        <BrandHero />
+        <BrandHero whatsapp={whatsapp} />
         <IntroSlider>
           <WhoWeArePanel businessArms={businessArms} />
           <BuiltPanel projects={featuredProjects(apps, websites, works)} />
@@ -52,10 +55,11 @@ export default async function HomePage() {
         <ProblemSection />
         <SolutionsSection />
         <SelectedWork projects={[...apps, ...websites, ...works]} />
+        <PackagesSection packages={packages} whatsapp={companyDetails.whatsapp} />
         <ProcessSection steps={processSteps} />
         <TechnologySection technologies={technologies} />
         <AboutSection />
-        <CallToActionSection />
+        <CallToActionSection whatsapp={whatsapp} />
       </main>
       <Footer products={[...apps, ...websites]} socialLinks={socialLinks} companyDetails={companyDetails} />
     </HomeShell>
