@@ -1,13 +1,12 @@
 import { ArrowRight } from 'lucide-react'
-import { BrowserPreview, PhonePreview } from '@/components/projects/ProjectPreview'
 import StatusBadge from '@/components/ui/StatusBadge'
 import type { Project } from '@/lib/data/projects'
 import { projectTypeLabel } from '@/lib/featured-projects'
 import { IntroPanel } from './IntroSlider'
 import Link from 'next/link'
 import { hasCaseStudy } from '@/lib/case-studies/data'
-import { LogoCover } from '@/components/projects/LogoCover'
-import { sizedImage } from '@/lib/cloudinary'
+import { CardDeviceFrame } from '@/components/projects/CardScreen'
+import { hasWebsite, projectTypeOf } from '@/lib/project-types'
 
 /**
  * Panel 2: What we've built. Up to three featured projects (own products and
@@ -26,22 +25,20 @@ export function BuiltPanel({ projects }: { projects: Project[] }) {
 
       <ul className="mt-10 grid gap-4 short:mt-6 stick:mt-5 stick:gap-2.5 min-[768px]:grid-cols-3 min-[960px]:gap-6">
         {projects.map(project => {
-          const isPhone = project.type === 'app' || project.badge === 'mobile-app'
+          // The laptop for websites and website + app projects, the phone for apps and PWAs.
+          const device = hasWebsite(projectTypeOf(project)) ? 'desktop' : 'phone'
           const hasPage = hasCaseStudy(project)
           return (
             <li key={project.id}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-bbw-border bg-bbw-surface transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-bbw-border-hi">
-                {/* Logo on the accent colour, else the card image (or the project’s drawn preview); hidden on phone-sized slides to fit */}
-                <div className="relative h-[clamp(120px,19svh,180px)] overflow-hidden stick:max-[767px]:hidden">
-                  {project.logoUrl ? (
-                    <LogoCover logoUrl={project.logoUrl} accentColor={project.accentColor} name={project.name} />
-                  ) : project.cardImageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded image (Cloudinary or any URL)
-                    <img src={sizedImage(project.cardImageUrl, 700)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                {/* The project's device with its screenshot (or drawn preview), sized by the
+                    area's height so the whole device shows; hidden on phone-sized slides to fit */}
+                <div className="relative flex h-[clamp(120px,19svh,180px)] items-center justify-center overflow-hidden border-b border-bbw-border bg-bbw-surface2 py-3 stick:max-[767px]:hidden">
+                  {device === 'phone' ? (
+                    <CardDeviceFrame project={project} device="phone" width={300} className="h-full" />
                   ) : (
-                    <div className="absolute inset-0 [&>div]:h-full">
-                      {isPhone ? <PhonePreview {...project} /> : <BrowserPreview {...project} />}
-                    </div>
+                    // A laptop is about 0.61 × its width tall: its width is the area's height (less padding) × 1.6.
+                    <CardDeviceFrame project={project} device="desktop" width={640} className="w-[min(88%,calc((clamp(120px,19svh,180px)-24px)*1.6))]" />
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-5 stick:px-4 stick:py-3">

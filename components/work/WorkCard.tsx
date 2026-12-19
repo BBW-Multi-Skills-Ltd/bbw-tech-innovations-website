@@ -1,81 +1,35 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import { LaptopFrame } from '@/components/LaptopFrame'
-import { PhoneFrame } from '@/components/PhoneFrame'
-import { DrawnScreen } from '@/components/projects/DrawnScreen'
+import { CardDeviceFrame, type CardDevice } from '@/components/projects/CardScreen'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { hasCaseStudy } from '@/lib/case-studies/data'
 import { liveSiteUrl } from '@/lib/case-studies/from-project'
 import type { Project } from '@/lib/data/projects'
 import { getProjectPlatformLabel } from '@/lib/data/projects'
 import { projectTypeLabel } from '@/lib/featured-projects'
-import { hasApp, projectDevices, projectTypeOf } from '@/lib/project-types'
-import { LogoCover } from '@/components/projects/LogoCover'
-import { sizedImage } from '@/lib/cloudinary'
-
-/** The card image on a screen, or the project's drawn preview. */
-function Screen({ project, kind, image }: { project: Project; kind: 'phone' | 'desktop'; image: string | null }) {
-  return image ? (
-    // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded (Cloudinary or any URL)
-    <img src={sizedImage(image, 900)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
-  ) : (
-    <DrawnScreen project={project} kind={kind} />
-  )
-}
-
-/** The project's device(s), from its type: a phone, a laptop, or the laptop with the phone in front. */
-function Devices({ project }: { project: Project }) {
-  const hero = projectDevices(project).hero
-  const image = project.cardImageUrl || null
-  if (hero === 'phone') {
-    return (
-      <PhoneFrame className="w-[150px]">
-        <Screen project={project} kind="phone" image={image} />
-      </PhoneFrame>
-    )
-  }
-  if (hero === 'desktop') {
-    return (
-      <LaptopFrame className="w-full max-w-[420px]">
-        <Screen project={project} kind="desktop" image={image} />
-      </LaptopFrame>
-    )
-  }
-  return (
-    <div className="relative w-full max-w-[420px] pr-[9%] pb-[7%]">
-      <LaptopFrame className="w-full">
-        <Screen project={project} kind="desktop" image={image} />
-      </LaptopFrame>
-      <div className="absolute right-0 bottom-0 w-[23%]">
-        <PhoneFrame className="w-full">
-          <DrawnScreen project={project} kind="phone" />
-        </PhoneFrame>
-      </div>
-    </div>
-  )
-}
 
 /**
- * A project in the work section: its logo on the accent colour (when it has
- * one) or its device(s), then the details. "View case study" opens its page; coming-soon products have none (as
- * they had no popup).
+ * A project in the work section, like the portfolio's WebsiteCard and
+ * MobileAppCard: `device` comes from the tab. Websites: the laptop with the
+ * website screenshot and "Visit Site". Mobile apps: the phone with the app
+ * screenshot and the platforms. A website + app project gets one card in
+ * each tab. Without a screenshot, the drawn preview fills the screen.
+ * "View case study" opens its page; coming-soon products have none.
  */
-export function WorkCard({ project }: { project: Project }) {
+export function WorkCard({ project, device }: { project: Project; device: CardDevice }) {
   const hasPage = hasCaseStudy(project)
-  const live = hasPage ? liveSiteUrl(project) : null
-  const platform = hasApp(projectTypeOf(project)) ? getProjectPlatformLabel(project) : ''
+  const live = hasPage && device === 'desktop' ? liveSiteUrl(project) : null
+  const platform = device === 'phone' ? getProjectPlatformLabel(project) : ''
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-bbw-border bg-bbw-surface transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-bbw-border-hi">
-      {project.logoUrl ? (
-        <div className="relative min-h-[260px] border-b border-bbw-border">
-          <LogoCover logoUrl={project.logoUrl} accentColor={project.accentColor} name={project.name} />
-        </div>
-      ) : (
-        <div className="flex min-h-[260px] items-center justify-center border-b border-bbw-border bg-bbw-surface2 px-6 pt-7 pb-6">
-          <Devices project={project} />
-        </div>
-      )}
+      <div className="flex min-h-[260px] items-center justify-center border-b border-bbw-border bg-bbw-surface2 px-6 pt-7 pb-6">
+        {device === 'phone' ? (
+          <CardDeviceFrame project={project} device="phone" width={420} className="w-[150px]" />
+        ) : (
+          <CardDeviceFrame project={project} device="desktop" width={900} className="w-full max-w-[420px]" />
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">

@@ -25,7 +25,7 @@ export function createEmptyProject(type: ProjectType, isWork: boolean): Project 
     androidAvailability: type === 'app' ? 'available' : undefined,
     iosAvailability: type === 'app' ? 'available' : undefined,
     siteUrl: type === 'website' ? 'https://' : undefined,
-    accentColor: '#2979FF', mockBg: '#0A0F1E', cardImageUrl: '', isOwn: !isWork, isPublished: true,
+    accentColor: '#2979FF', mockBg: '#0A0F1E', cardImageUrl: '', appImageUrl: '', isOwn: !isWork, isPublished: true,
     projectType: type === 'app' ? 'mobile' : 'website', webRole: null,
     screens: [
       { label: 'Main', colorA: '#2979FF', colorB: '#1E3A8A', colorC: '#1D4ED8' },

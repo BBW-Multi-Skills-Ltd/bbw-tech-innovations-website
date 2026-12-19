@@ -37,7 +37,7 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 ## How it is built (after Phase 1)
 
 - Next.js 16.4.6, Turbopack, `cacheComponents` + `partialPrefetching` (as the portfolio). `app/` at the project root, no `src/`. Imports use `@/…`.
-- **Tailwind v4 via `@tailwindcss/turbopack`, pinned to 4.3.3** (4.3.5 breaks `next/font`: "Can't resolve '@vercel/turbopack-next/internal/font/google/font'").
+- **Tailwind v4 via `@tailwindcss/turbopack`.** package.json has `tailwindcss ^4.3.3` and `@tailwindcss/turbopack ^4.3.5` (it never was pinned to 4.3.3, despite an earlier note). With 4.3.5, `npm run build` works but **`next dev` fails** on `next/font` ("Can't resolve '@vercel/turbopack-next/internal/font/google/font'"); pinning `@tailwindcss/turbopack` to `4.3.3` is the known fix (owner's decision, Dec 2026). Until then, test with `npm run build && npx next start`.
 - `app/globals.css` imports the original stylesheets from `styles/` into cascade layers (`foundation.css` → `base`, the rest → `components`) so Tailwind utilities win over them, like the old inline styles did. The `--bbw-*` tokens are Tailwind colours (`bg-bbw-surface`, `text-bbw-muted`, `border-bbw-border`…); fonts are `font-display` (Fraunces), `font-sans` (Outfit), `font-mono` (JetBrains Mono), loaded with `next/font` as `--font-fraunces` / `--font-outfit` / `--font-jetbrains-mono`.
 - **Public pages read Supabase on the server**: `lib/site-content.ts` → `getSiteContent()` (`'use cache'`, tag `content`, `cacheLife('minutes')`, 8 s timeout, bundled defaults from `lib/data/*` when Supabase is empty or unreachable). Reads live in `lib/cms/contentRepository.ts` and take an optional client (`lib/supabase/public.ts` on the server, `lib/supabase/browser.ts` in the admin).
 - **Admin saves refresh the public pages**: `useAdminData` calls the server action `app/actions/refresh-content.ts` after every save; it checks the user's token and CMS role, then `updateTag('content')`.
@@ -51,7 +51,7 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 - Walk: `useLogoWalk.ts` (drag, walk, hello bubble, idle ±40° swing that never shows the back; reduced motion: follows the drag only), start-up: `useHeroStart.ts`, sizing: `logo-size.ts` (sizes the logo's **box = the SVG viewBox 1557 × 777**; `placeLogoScript` repeats the same sums before first paint; keep them in sync). Bubble greetings are owner-approved: "Hello!", "Hi there!", "Welcome to BBW Tech!", "Let's build something."
 - Logo: `public/logos/bbw-logo.svg` (official vector; paths `#swoosh` = swoosh + first B, `#b`, `#w`; never redraw). `components/logo3d/shared.tsx` loads that file and extrudes each path separately (swoosh 14 units forward; bevel cut inward with `bevelOffset` so the silhouette stays the SVG's). Look (tuned against bbwlogo.png with the owner, Nov 2026): deep, saturated royal blue. Vertex colours by height over the letters' band: the letters (and the first B, picked out of the swoosh path by area, `FIRST_B`) go to dark navy at their bottoms; the swoosh stays vivid royal blue all round (brightest on its top arc). Sides darkened to deep navy by how far each face turns from the front. Full metal (no diffuse, so nothing washes the blue out to pastel) with a light satin clear coat; a blue front fill, direct white/cyan edge lights for cyan-blue bevel highlights, no tone mapping. `lib/bbw-logo.ts` holds the logo's constants.
 - Phones/tablets (`STILL_LOGO_QUERY` in `components/logo3d/webgl.ts`) get `public/logos/bbw-logo-3d.webp`; three.js loads only on desktop with WebGL; no WebGL → `FlatLogo` (the SVG as a CSS mask over the brand gradient). **After changing the 3D look, re-render the still** at `/dev/logo-still` (development only; instructions in that page).
-- Favicon: `public/logos/bbw-icon.svg` (the SVG with the gradient, square viewBox), PNG fallback. Header logo and Open Graph image still use the PNGs (sharp at their sizes; OG is a designed card, revisited in Phase 6).
+- Favicon: `public/logos/bbw-icon.svg` (the SVG with the gradient, square viewBox), PNG fallback `bbw-icon-192.png`. The header logo uses `bbwlogo.png` through next/image.
 
 ### The intro slides (Phase 3)
 
@@ -131,6 +131,13 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 - **Keyboard**: `components/ui/useDialogFocus.ts` moves focus into a modal, traps Tab, returns focus on close (contact form, cookie preferences); Escape closes the mobile menu.
 - Lighthouse on this machine needs Chrome for Testing (the installed Chrome 158 gives NO_NAVSTART) and, when the CPU benchmark is under ~800, `--throttling.cpuSlowdownMultiplier=1` per Lighthouse's guidance. Verify real scores on PageSpeed Insights after deploying.
 - `vercel.json` sets `"framework": "nextjs"`. Launch steps: `docs/LAUNCH.md`.
+
+### Project cards like the portfolio (Dec 2026)
+
+- **Two screenshots per project:** `card_image_url` is the website screenshot (laptop card; 1440 × 900); `app_image_url` (migration 20261219090000, additive; copies card_image_url for mobile/PWA projects) is the app screenshot (phone card; 1080 × 2280). Either may be an image or a short muted MP4/WebM. Admin: "Website screenshot (laptop card)" (website and combined types) and "App screenshot (phone card)" (app, PWA and combined), with `CloudinaryMediaUpload assetType="image-or-video"` (the file decides image or video). "Project logo" is for share images only.
+- **Logos are never on the cards** (LogoCover and ProjectPreview removed; `lib/logo-cover.ts` stays for the share images).
+- **Selected work**: two tabs like the portfolio, **Websites** (laptop cards) then **Mobile apps** (phone cards), no "All"; a website + app project gets one card in each. `WorkCard` takes `device`; the screen is `components/projects/CardScreen.tsx` (image via `sizedImage`, lazy; MP4/WebM via `CardLoop.tsx`: loads near the screen, plays only on screen, first frame still with reduced motion; no screenshot → `DrawnScreen`).
+- **What we've built** (intro panel 2): the laptop (website screenshot) for website and combined types, the phone (app screenshot) for apps and PWAs, sized by the image area's height; still hidden on phone-sized slides.
 
 ### Other
 
