@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, JetBrains_Mono, Outfit } from 'next/font/google'
 import { InlineScript } from '@/components/InlineScript'
+import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import { SITE_URL } from '@/lib/site-url'
 import { themeScript } from '@/lib/theme-preference'
 import './globals.css'
@@ -38,6 +39,8 @@ export const metadata: Metadata = {
     icon: [{ url: '/logos/bbw-icon.svg', type: 'image/svg+xml' }, { url: '/logos/bbw-icon-192.png', type: 'image/png', sizes: '192x192' }],
     apple: [{ url: '/logos/apple-touch-icon.png', sizes: '180x180' }],
   },
+  // Installed on an iPhone's Home Screen: opens full screen (app/manifest.ts is the rest).
+  appleWebApp: { capable: true, title: 'BBW Tech', statusBarStyle: 'black' },
   openGraph: {
     type: 'website',
     url: '/',
@@ -70,7 +73,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         {/* Saved theme, else the system setting, else dark: set before first paint */}
         <InlineScript html={themeScript} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ServiceWorkerRegister />
+      </body>
     </html>
   )
 }

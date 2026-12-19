@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import AdminContent from '@/components/admin/AdminContent'
 import AdminHeader from '@/components/admin/AdminHeader'
-import type { AdminTab } from '@/components/admin/adminTabConfig'
+import { ADMIN_NAVIGATION, type AdminTab } from '@/components/admin/adminTabConfig'
 import AdminSidebar from '@/components/admin/AdminSidebar'
 import useAdminData from '@/components/admin/useAdminData'
 import type { AdminIdentity } from '@/components/auth/types'
@@ -14,7 +14,12 @@ interface Props { identity: AdminIdentity; onSignOut: () => void }
 
 export default function AdminPanel({ identity, onSignOut }: Props) {
   const pathname = usePathname()
-  const [activeTab, setActiveTab] = useState<AdminTab>(() => pathname === '/admin/account' ? 'account' : 'home')
+  // /admin?tab=enquiries (a notification tap) opens that tab.
+  const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    if (pathname === '/admin/account') return 'account'
+    const wanted = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('tab')
+    return ADMIN_NAVIGATION.some(group => group.items.some(item => item.id === wanted)) ? (wanted as AdminTab) : 'home'
+  })
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches)
   const [savedMessage, setSavedMessage] = useState('')
   const [savedMessageIsError, setSavedMessageIsError] = useState(false)

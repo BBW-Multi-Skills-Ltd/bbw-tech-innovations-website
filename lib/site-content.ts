@@ -6,6 +6,8 @@ import { defaultCompanyDetails, defaultPrivacyPolicy, defaultProcessSteps, defau
 import { defaultSocialLinks } from '@/lib/data/socialLinks'
 import { DEFAULT_MARQUEE_ITEMS } from '@/lib/data/store'
 import { publicSupabase } from '@/lib/supabase/public'
+import { fetchPackages } from '@/lib/cms/packagesRepository'
+import type { ServicePackage } from '@/lib/data/packages'
 
 /** Cache tag for all public content. The admin refreshes it after every save. */
 export const CONTENT_TAG = 'content'
@@ -23,6 +25,8 @@ function bundledContent() {
     technologies: defaultTechnologies,
     privacyPolicy: defaultPrivacyPolicy,
     companyDetails: defaultCompanyDetails,
+    // None bundled: the section shows only once packages are added and shown in the admin.
+    packages: [] as ServicePackage[],
   }
 }
 
@@ -59,6 +63,8 @@ export async function getSiteContent(): Promise<SiteContent> {
     content.technologies = technologies
     content.privacyPolicy = privacy
     content.companyDetails = company
+    // Packages on their own: if their table can't be read, the rest of the site still loads.
+    content.packages = await fetchPackages(db).catch(() => [] as ServicePackage[])
     return content
   } catch {
     // Keep the defaults (refreshed every minute or so, until Supabase answers again).

@@ -10,6 +10,9 @@ verify_jwt = false
 [functions.finalize-video-enquiry]
 verify_jwt = false
 
+[functions.push-test]
+verify_jwt = true
+
 [functions.cloudinary-upload-signature]
 verify_jwt = true
 
