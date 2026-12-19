@@ -81,8 +81,11 @@ export interface Project {
   year: string
   badge?: WorkBadge  // for client works
   demoVideoUrl?: string
+  /** The website screenshot (laptop card; 1440 × 900): an image or a short muted MP4/WebM. Case study covers and share images also use it. */
   cardImageUrl?: string
-  /** Transparent PNG or SVG: when set, card covers show it centred on the accent colour instead of the card image. */
+  /** The app screenshot (phone card; 1080 × 2280): an image or a short muted MP4/WebM. */
+  appImageUrl?: string
+  /** Transparent PNG or SVG, for link previews (share images). Never on the cards. */
   logoUrl?: string
   qrUrl?: string
   review?: ClientReview

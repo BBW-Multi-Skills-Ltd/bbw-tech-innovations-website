@@ -2,17 +2,21 @@ import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase/browser'
 
 type AssetType = 'image' | 'video' | 'audio'
+/** 'image-or-video': screenshots that may be a still or a short muted MP4/WebM; the file decides. */
+type UploadKind = AssetType | 'image-or-video'
 interface Signature { cloudName: string; apiKey: string; timestamp: number; folder: string; signature: string; assetType: AssetType; resourceType: 'image' | 'video' }
 
 /** `accept` narrows the file picker (e.g. logos: PNG, SVG or WebP); defaults to any file of the asset type. */
-export default function CloudinaryMediaUpload({ assetType, value, onChange, accept }: { assetType: AssetType; value: string; onChange: (url: string) => void; accept?: string }) {
+export default function CloudinaryMediaUpload({ assetType: kind, value, onChange, accept }: { assetType: UploadKind; value: string; onChange: (url: string) => void; accept?: string }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState('')
-  const label = assetType === 'image' ? 'Upload image to Cloudinary' : assetType === 'audio' ? 'Upload audio to Cloudinary' : 'Upload video to Cloudinary'
+  const label = kind === 'image-or-video' ? 'Upload image or video to Cloudinary' : kind === 'image' ? 'Upload image to Cloudinary' : kind === 'audio' ? 'Upload audio to Cloudinary' : 'Upload video to Cloudinary'
 
   const upload = async (file: File) => {
     if (!supabase) return
+    const assetType: AssetType = kind === 'image-or-video' ? (file.type.startsWith('video/') ? 'video' : 'image') : kind
+    if (kind === 'image-or-video' && file.type.startsWith('video/') && !/^video\/(mp4|webm)$/.test(file.type)) { setError('Choose an MP4 or WebM video.'); return }
     if (!file.type.startsWith(`${assetType}/`)) { setError(`Choose a ${assetType} file.`); return }
     const maxSize = assetType === 'image' ? 10485760 : assetType === 'audio' ? 52428800 : 524288000
     if (file.size > maxSize) { setError(`${assetType === 'image' ? 'Images' : assetType === 'audio' ? 'Audio files' : 'Videos'} must be ${assetType === 'image' ? '10 MB' : assetType === 'audio' ? '50 MB' : '500 MB'} or smaller.`); return }
@@ -37,5 +41,5 @@ export default function CloudinaryMediaUpload({ assetType, value, onChange, acce
     finally { setIsUploading(false); if (inputRef.current) inputRef.current.value = '' }
   }
 
-  return <div className="admin-demo-video-upload"><input ref={inputRef} type="file" accept={accept ?? `${assetType}/*`} hidden onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file) }} /><button type="button" className="admin-secondary-button" disabled={isUploading} onClick={() => inputRef.current?.click()}>{isUploading ? 'Uploading…' : label}</button>{value && <a href={value} target="_blank" rel="noreferrer">Preview {assetType}</a>}{error && <span role="alert">{error}</span>}</div>
+  return <div className="admin-demo-video-upload"><input ref={inputRef} type="file" accept={accept ?? (kind === 'image-or-video' ? 'image/*,video/mp4,video/webm' : `${kind}/*`)} hidden onChange={event => { const file = event.target.files?.[0]; if (file) void upload(file) }} /><button type="button" className="admin-secondary-button" disabled={isUploading} onClick={() => inputRef.current?.click()}>{isUploading ? 'Uploading…' : label}</button>{value && <a href={value} target="_blank" rel="noreferrer">Preview {kind === 'image-or-video' ? (/\.(mp4|webm)(\?|$)/i.test(value) ? 'video' : 'image') : kind}</a>}{error && <span role="alert">{error}</span>}</div>
 }
