@@ -3,6 +3,8 @@
 import { headers } from 'next/headers'
 import { getIntakeOptions, submitIntake } from '@/lib/bbwflow/intake'
 import { optionLabel } from '@/lib/bbwflow/options'
+import { foreignBudget, GUIDANCE } from '@/lib/budgets'
+import { INTERNATIONAL } from '@/lib/phone'
 import { allowEnquiry } from '@/lib/rate-limit'
 
 /**
@@ -76,16 +78,21 @@ export async function startProject(raw: StartProjectInput): Promise<StartProject
   if (!UUID.test(idempotencyKey) || !input.name || !input.projectType || !input.budget || !input.message) return { status: 'failed' }
   if (!input.email && !input.whatsapp) return { status: 'invalid', fieldErrors: {}, contactMissing: true }
 
+  // The form sends the number with its country code (lib/phone.ts).
+  if (input.whatsapp && !INTERNATIONAL.test(input.whatsapp)) return { status: 'invalid', fieldErrors: { whatsapp: 'Check this number and its country code.' }, contactMissing: false }
+
   if (!allowEnquiry(await visitorIp(), idempotencyKey)) return { status: 'limited' }
 
+  // BBWFlow only has naira ranges: another currency goes as "guidance", with the real range in the message.
+  const foreign = foreignBudget(input.budget)
   const result = await submitIntake({
     name: input.name,
     businessName: input.businessName || null,
     email: input.email || null,
     phone: input.whatsapp || null,
     projectType: input.projectType,
-    budget: input.budget,
-    message: input.message,
+    budget: foreign ? GUIDANCE : input.budget,
+    message: foreign ? `Budget: ${foreign}\n\n${input.message}`.slice(0, 5000) : input.message,
     pageUrl: /^https?:\/\//i.test(input.pageUrl) ? input.pageUrl : null,
   }, idempotencyKey)
 
@@ -111,7 +118,7 @@ export async function startProject(raw: StartProjectInput): Promise<StartProject
   const message = [
     input.businessName ? `Business: ${input.businessName}` : null,
     `Project type: ${optionLabel(options.projectTypes, input.projectType)}`,
-    `Budget: ${optionLabel(options.budgets, input.budget)}`,
+    `Budget: ${foreign ?? optionLabel(options.budgets, input.budget)}`,
     input.whatsapp ? `WhatsApp: ${input.whatsapp}` : null,
     input.pageUrl ? `Page: ${input.pageUrl}` : null,
     '',

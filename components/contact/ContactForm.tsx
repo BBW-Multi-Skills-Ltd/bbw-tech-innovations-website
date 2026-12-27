@@ -2,9 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { startProject, type StartProjectField } from '@/app/actions/start-project'
 import { CloseButton, ContactIntro } from '@/components/contact/ContactIntro'
 import ContactSuccess from '@/components/contact/ContactSuccess'
-import { ProjectMessageField, SelectField, TextField } from '@/components/contact/StartProjectFields'
+import { BudgetField, PhoneField, ProjectMessageField, SelectField, TextField } from '@/components/contact/StartProjectFields'
 import { useDialogFocus } from '@/components/ui/useDialogFocus'
 import type { IntakeOptions } from '@/lib/bbwflow/options'
+import { budgetOptions, currencyFor, type Currency } from '@/lib/budgets'
+import { DEFAULT_COUNTRY } from '@/lib/data/countries'
+import { toInternational } from '@/lib/phone'
 
 interface ContactFormProps { open: boolean; onClose: () => void; options: IntakeOptions }
 
@@ -15,6 +18,7 @@ type Sent = { briefUrl: string | null; emailed: boolean }
 const empty: Values = { name: '', businessName: '', email: '', whatsapp: '', projectType: '', budget: '', message: '' }
 const CONTACT_MISSING = 'Add an email address or a WhatsApp number.'
 const SEND_FAILED = 'We could not send your enquiry. Please try again.'
+const PHONE_WRONG = 'Check this number and its country code.'
 const SLIDE_MS = 320
 const LIMITED = 'Too many enquiries from this device. Please try again in a few minutes.'
 
@@ -32,6 +36,10 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
   const [sent, setSent] = useState<Sent | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [trap, setTrap] = useState('')
+  const [country, setCountry] = useState(DEFAULT_COUNTRY)
+  const [currency, setCurrency] = useState<Currency>(currencyFor(DEFAULT_COUNTRY))
+  // Once the visitor picks a currency or a range, the country no longer changes it.
+  const currencyChosen = useRef(false)
   const [closing, setClosing] = useState(false)
   const submissionKey = useRef<string | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -75,6 +83,18 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
     setFormError('')
   }
 
+  const changeCurrency = (next: Currency) => {
+    currencyChosen.current = true
+    setCurrency(next)
+    update('budget')('')
+  }
+
+  const changeCountry = (code: string) => {
+    setCountry(code)
+    update('whatsapp')(values.whatsapp)
+    if (!currencyChosen.current && !values.budget) setCurrency(currencyFor(code))
+  }
+
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (isSubmitting) return
@@ -82,10 +102,16 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
       setErrors(current => ({ ...current, email: CONTACT_MISSING, whatsapp: CONTACT_MISSING }))
       return
     }
+    const whatsapp = values.whatsapp.trim() ? toInternational(values.whatsapp, country) : ''
+    if (whatsapp === null) {
+      setErrors(current => ({ ...current, whatsapp: PHONE_WRONG }))
+      document.getElementById('contact-whatsapp')?.focus()
+      return
+    }
     submissionKey.current ??= crypto.randomUUID()
     setIsSubmitting(true); setFormError('')
     try {
-      const result = await startProject({ ...values, website: trap, idempotencyKey: submissionKey.current, pageUrl: window.location.href })
+      const result = await startProject({ ...values, whatsapp, website: trap, idempotencyKey: submissionKey.current, pageUrl: window.location.href })
       if (result.status === 'sent') setSent({ briefUrl: result.briefUrl, emailed: result.emailed })
       else if (result.status === 'invalid') {
         setErrors(result.contactMissing ? { ...result.fieldErrors, email: CONTACT_MISSING, whatsapp: CONTACT_MISSING } : result.fieldErrors)
@@ -116,12 +142,12 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
               <TextField name="name" label="Full Name" value={values.name} onChange={update('name')} error={errors.name} placeholder="Your full name" autoComplete="name" required minLength={2} maxLength={120} />
               <TextField name="businessName" label="Business Name (optional)" value={values.businessName} onChange={update('businessName')} error={errors.businessName} autoComplete="organization" maxLength={160} />
               <TextField name="email" label="Email Address" type="email" value={values.email} onChange={update('email')} error={errors.email} placeholder="your@email.com" autoComplete="email" maxLength={320} />
-              <TextField name="whatsapp" label="WhatsApp Number" type="tel" value={values.whatsapp} onChange={update('whatsapp')} error={errors.whatsapp} placeholder="+234 800 000 0000" autoComplete="tel" maxLength={40} pattern="\+?[0-9][0-9 ()\-]{5,38}" />
+              <PhoneField country={country} onCountryChange={changeCountry} value={values.whatsapp} onChange={update('whatsapp')} error={errors.whatsapp} />
             </div>
             <p className="mt-3 text-[12px] text-bbw-muted">Give us an email address or a WhatsApp number (at least one).</p>
             <div className="mt-6 mb-7 grid gap-x-8 gap-y-5 min-[640px]:grid-cols-2">
               <SelectField name="projectType" label="What do you need?" value={values.projectType} onChange={update('projectType')} options={needs} error={errors.projectType} />
-              <SelectField name="budget" label="Budget" value={values.budget} onChange={update('budget')} options={options.budgets} error={errors.budget} />
+              <BudgetField currency={currency} onCurrencyChange={changeCurrency} value={values.budget} onChange={update('budget')} options={budgetOptions(currency, options.budgets)} error={errors.budget} />
             </div>
             <ProjectMessageField value={values.message} onChange={update('message')} error={errors.message} />
             {/* Spam trap: hidden from people and screen readers; bots fill it in. */}
