@@ -32,13 +32,18 @@ export function WorkCard({ project, device }: { project: Project; device: CardDe
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full border border-bbw-border-hi px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-bbw-fg uppercase">
-            {project.isOwn ? 'Our product' : 'Client work'}
+        {/* One line: the name with its badge beside it, the status at the end. On narrow cards the badge drops under the name. */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+            <h3 className="text-[19px] font-semibold tracking-[-0.02em] text-bbw-fg">{project.name}</h3>
+            <span className="shrink-0 rounded-full border border-bbw-border-hi px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-bbw-fg uppercase">
+              {project.isOwn ? 'Our product' : 'Client work'}
+            </span>
+          </div>
+          <span className="flex min-h-7 shrink-0 items-center">
+            <StatusBadge status={project.status} />
           </span>
-          <StatusBadge status={project.status} />
         </div>
-        <h3 className="mt-4 text-[19px] font-semibold tracking-[-0.02em] text-bbw-fg">{project.name}</h3>
         <p className="mt-1 font-mono text-[10px] tracking-[0.1em] text-bbw-accent uppercase">
           {projectTypeLabel(project)}
           {platform ? <span className="text-bbw-muted"> · {platform}</span> : null}
