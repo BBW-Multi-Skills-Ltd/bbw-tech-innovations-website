@@ -1907,7 +1907,7 @@
      "heading": "How we use information"
     },
     {
-     "body": "We use trusted service providers to operate the website and enquiries, including Vercel, Supabase and Resend. They process data only as needed to provide their services.",
+     "body": "We use trusted service providers to operate the website and enquiries, including Vercel, Supabase, Resend and Google Analytics (only with your consent). They process data only as needed to provide their services.",
      "heading": "Service providers"
     },
     {
@@ -1919,7 +1919,7 @@
      "heading": "Your choices"
     },
     {
-     "body": "We use essential cookies for website security and sign-in. Optional preference and analytics cookies are used only when you choose to allow them. You can change your cookie preferences at any time from the website footer.",
+     "body": "We use essential cookies for website security and sign-in. Optional preference and analytics cookies are used only when you choose to allow them. If you allow analytics cookies, we use Google Analytics to understand how visitors use the website, such as which pages are viewed and roughly where visitors are from. Google Analytics does not receive your enquiry details. You can change your cookie preferences at any time from the website footer; turning analytics off removes the Google Analytics cookies.",
      "heading": "Cookies"
     },
     {
@@ -1927,7 +1927,7 @@
      "heading": "Contact"
     }
    ],
-   "lastUpdated": "30 November 2026",
+   "lastUpdated": "27 December 2026",
    "introduction": "This policy explains how BBW Tech Innovations, the technology arm of BBW Multi-Skills Ltd, handles information submitted through this website."
   }
  },

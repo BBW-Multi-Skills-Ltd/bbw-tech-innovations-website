@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase/browser'
 import { cmsRoles, type AdminAuthState, type CmsRole } from '@/components/auth/types'
+import { closeAdmin, keepAdminOpen } from '@/app/actions/admin-gate'
 
 const isCmsRole = (role: string): role is CmsRole => cmsRoles.includes(role as CmsRole)
 type CmsIdentityResult = { role: string; full_name: string; job_title: string }
@@ -33,6 +34,9 @@ export default function useAdminAuth() {
     }
     const { data: profileResult } = await supabase.from('profiles').select('full_name, job_title, avatar_url').eq('user_id', user.id).maybeSingle()
     const profile = profileResult as ProfileResult | null
+    // Keep the hidden admin open in this browser for team members (lib/admin/gate.ts).
+    const { data: sessionData } = await supabase.auth.getSession()
+    if (sessionData.session) void keepAdminOpen(sessionData.session.access_token).catch(() => {})
     updateState({
       status: 'authorized',
       identity: {
@@ -50,6 +54,7 @@ export default function useAdminAuth() {
     const initialRefresh = window.setTimeout(() => void refresh(true), 0)
     const { data: listener } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT') {
+        void closeAdmin().catch(() => {})
         updateState({ status: 'signed-out' })
         return
       }

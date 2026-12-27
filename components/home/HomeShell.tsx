@@ -14,7 +14,7 @@ import { SiteActionsContext } from './SiteActions'
 const ContactForm = lazy(() => import('@/components/contact/ContactForm'))
 
 /** The site's interactive frame (homepage and case studies): nav, theme, contact form, cookies. */
-export default function HomeShell({ intakeOptions, contact, children }: { intakeOptions: IntakeOptions; contact: ContactDetails; children: ReactNode }) {
+export default function HomeShell({ intakeOptions, contact, adminTapCount, children }: { intakeOptions: IntakeOptions; contact: ContactDetails; adminTapCount: number; children: ReactNode }) {
   const { dark, toggleTheme } = useTheme()
   const [contactOpen, setContactOpen] = useState(false)
   const openContact = useCallback(() => setContactOpen(true), [])
@@ -25,7 +25,7 @@ export default function HomeShell({ intakeOptions, contact, children }: { intake
       <SmoothScroll>
       <ScrollSync />
       <div className="bg-bbw-bg text-bbw-fg font-sans">
-        <Header />
+        <Header adminTapCount={adminTapCount} />
         {children}
         {contactOpen && <Suspense fallback={null}><ContactForm open={contactOpen} options={intakeOptions} contact={contact} onClose={() => setContactOpen(false)} /></Suspense>}
         <CookieConsent />

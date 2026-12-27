@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { CaseStudyArticle } from '@/components/case-study/CaseStudyArticle'
 import HomeShell from '@/components/home/HomeShell'
+import { adminTapCount } from '@/lib/data/siteContent'
 import { getIntakeOptions } from '@/lib/bbwflow/intake'
 import { getCaseStudy, getCaseStudySlugs } from '@/lib/case-studies/data'
 import { shownText } from '@/lib/case-studies/text'
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
 export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'>) {
   const [intakeOptions, { companyDetails }] = await Promise.all([getIntakeOptions(), getSiteContent()])
   return (
-    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }}>
+    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }} adminTapCount={adminTapCount(companyDetails)}>
       <main>
         {/* The slug is read inside Suspense, so a click shows the page frame at once. */}
         <Suspense fallback={<CaseStudySkeleton />}>

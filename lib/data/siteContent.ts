@@ -13,7 +13,12 @@ export interface CompanyDetails {
   proofCard?: ProofCard
   /** The homepage FAQ (admin: FAQ). Same reason: this setting is public, so no migration. Unset: `defaultFaqs`; empty: no FAQ section. */
   faqs?: Faq[]
+  /** Header logo taps that open the hidden admin sign-in (3–20, default 5). Admin: Company details. */
+  adminTapCount?: number
 }
+
+/** The tap count, kept between 3 and 20. */
+export const adminTapCount = (details: CompanyDetails) => Math.min(20, Math.max(3, Math.round(details.adminTapCount ?? 5)))
 
 export interface Faq { question: string; answer: string }
 

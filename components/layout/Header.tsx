@@ -9,10 +9,11 @@ import BrandLogo from '@/components/ui/BrandLogo'
 import ThemeToggle from '@/components/layout/ThemeToggle'
 import { useSiteActions } from '@/components/home/SiteActions'
 import useSectionNavigation from '@/lib/hooks/useSectionNavigation'
+import LogoTapGate from '@/components/layout/LogoTapGate'
 
 const SECTION_IDS = ['solutions', 'products', 'work', 'about'] as const
 
-export default function Header() {
+export default function Header({ adminTapCount }: { adminTapCount: number }) {
   const { dark, toggleTheme, openContact } = useSiteActions()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -51,10 +52,12 @@ export default function Header() {
   return (
     <>
       <nav aria-label="Primary navigation" className="fixed inset-x-0 top-0 z-200 flex h-16 items-center justify-between px-[clamp(16px,4vw,40px)] transition-[background,border-color] duration-300" style={{ backgroundColor: navBackground, backdropFilter: scrolled ? 'blur(18px)' : 'none', borderBottom: scrolled ? `1px solid ${BORDER}` : '1px solid transparent' }}>
-        <Link href="/" aria-label="BBW Tech Innovations home" className="flex items-center gap-[3px] no-underline">
-          <BrandLogo />
-          <span className="text-sm font-semibold text-bbw-fg">Tech <span className="font-normal text-bbw-muted">Innovations</span></span>
-        </Link>
+        <LogoTapGate count={adminTapCount}>
+          <Link href="/" aria-label="BBW Tech Innovations home" className="flex items-center gap-[3px] no-underline">
+            <BrandLogo />
+            <span className="text-sm font-semibold text-bbw-fg">Tech <span className="font-normal text-bbw-muted">Innovations</span></span>
+          </Link>
+        </LogoTapGate>
         <div className="desktop-nav items-center gap-9">
           {NAV_LINKS.map(label => {
             const id = label.toLowerCase()
@@ -79,7 +82,6 @@ export default function Header() {
           })}
           <Link href="/#contact" onClick={() => setMobileOpen(false)} className="border-b border-bbw-border py-4 font-display text-[22px] font-medium text-bbw-fg no-underline">Contact</Link>
           <button type="button" className="btn-primary mt-8 justify-center" onClick={() => { setMobileOpen(false); openContact() }}>Book a Consultation →</button>
-          <Link href="/admin" onClick={() => setMobileOpen(false)} className="mt-auto self-start pt-7 font-mono text-[9px] tracking-[0.12em] text-bbw-muted uppercase no-underline opacity-70">Admin access only</Link>
         </div>
       )}
     </>

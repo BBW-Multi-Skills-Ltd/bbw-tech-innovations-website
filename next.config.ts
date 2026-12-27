@@ -74,10 +74,6 @@ const nextConfig: NextConfig = {
       { source: "/dev/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
-  async redirects() {
-    // The live site sent /cms to the admin; keep that link working.
-    return [{ source: "/cms", destination: "/admin", permanent: false }];
-  },
 };
 
 export default nextConfig;

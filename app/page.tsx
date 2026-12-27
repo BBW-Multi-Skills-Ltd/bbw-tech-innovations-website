@@ -10,7 +10,7 @@ import CallToActionSection from '@/components/sections/CallToActionSection'
 import FaqSection from '@/components/sections/FaqSection'
 import PackagesSection from '@/components/sections/PackagesSection'
 import { whatsappLink } from '@/lib/whatsapp'
-import { defaultProofCard, shownFaqs } from '@/lib/data/siteContent'
+import { adminTapCount, defaultProofCard, shownFaqs } from '@/lib/data/siteContent'
 import ProblemSection from '@/components/sections/ProblemSection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import SolutionsSection from '@/components/sections/SolutionsSection'
@@ -35,7 +35,7 @@ export default async function HomePage() {
   const whatsapp = whatsappLink(companyDetails.whatsapp)
 
   return (
-    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }}>
+    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }} adminTapCount={adminTapCount(companyDetails)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(homeJsonLd({ companyDetails, socialLinks })) }} />
       <main>
         <BrandHero whatsapp={whatsapp} />

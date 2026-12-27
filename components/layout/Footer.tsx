@@ -59,7 +59,6 @@ export default function Footer({ products, socialLinks, companyDetails }: { prod
           <p className="font-mono text-[11px] text-bbw-muted">© 2026 BBW Tech Innovations. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <p className="font-mono text-[11px] text-bbw-muted">{companyDetails.location}</p>
-            <Link href="/admin" className="font-mono text-[10px] tracking-[0.1em] text-[rgba(107,107,104,0.45)] no-underline">Admin</Link>
           </div>
         </div>
       </div>
