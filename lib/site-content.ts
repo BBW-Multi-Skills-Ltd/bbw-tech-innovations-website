@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import { fetchBusinessArms, fetchCompanyDetails, fetchMarqueeItems, fetchPrivacyPolicy, fetchProcessSteps, fetchProjects, fetchSocialLinks, fetchTechnologies } from '@/lib/cms/contentRepository'
-import { defaultBusinessArms } from '@/lib/data/company'
+import { fetchCompanyDetails, fetchMarqueeItems, fetchPrivacyPolicy, fetchProcessSteps, fetchProjects, fetchSocialLinks, fetchTechnologies } from '@/lib/cms/contentRepository'
 import { clientWorks, productApps, productWebsites } from '@/lib/data/projects'
 import { defaultCompanyDetails, defaultPrivacyPolicy, defaultProcessSteps, defaultTechnologies } from '@/lib/data/siteContent'
 import { defaultSocialLinks } from '@/lib/data/socialLinks'
@@ -18,7 +17,6 @@ function bundledContent() {
     apps: productApps,
     websites: productWebsites,
     works: clientWorks,
-    businessArms: defaultBusinessArms,
     marqueeItems: DEFAULT_MARQUEE_ITEMS,
     socialLinks: defaultSocialLinks,
     processSteps: defaultProcessSteps,
@@ -46,8 +44,8 @@ export async function getSiteContent(): Promise<SiteContent> {
   const db = publicSupabase()
   if (!db) return content
   try {
-    const [projects, arms, marquee, social, process, technologies, privacy, company] = await Promise.all([
-      fetchProjects(true, db), fetchBusinessArms(db), fetchMarqueeItems(db), fetchSocialLinks(true, db),
+    const [projects, marquee, social, process, technologies, privacy, company] = await Promise.all([
+      fetchProjects(true, db), fetchMarqueeItems(db), fetchSocialLinks(true, db),
       fetchProcessSteps(defaultProcessSteps, db), fetchTechnologies(defaultTechnologies, db),
       fetchPrivacyPolicy(defaultPrivacyPolicy, db), fetchCompanyDetails(defaultCompanyDetails, db),
     ])
@@ -56,7 +54,6 @@ export async function getSiteContent(): Promise<SiteContent> {
       content.websites = projects.filter(project => project.isOwn && project.type === 'website')
       content.works = projects.filter(project => !project.isOwn)
     }
-    if (arms.length) content.businessArms = arms
     if (marquee.length) content.marqueeItems = marquee
     if (social.length) content.socialLinks = social
     content.processSteps = process

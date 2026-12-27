@@ -9,6 +9,7 @@ import AboutSection from '@/components/sections/AboutSection'
 import CallToActionSection from '@/components/sections/CallToActionSection'
 import PackagesSection from '@/components/sections/PackagesSection'
 import { whatsappLink } from '@/lib/whatsapp'
+import { defaultProofCard } from '@/lib/data/siteContent'
 import ProblemSection from '@/components/sections/ProblemSection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import SolutionsSection from '@/components/sections/SolutionsSection'
@@ -38,7 +39,7 @@ const structuredData = {
 }
 
 export default async function HomePage() {
-  const [{ apps, websites, works, businessArms, marqueeItems, socialLinks, processSteps, technologies, companyDetails, packages }, intakeOptions] = await Promise.all([getSiteContent(), getIntakeOptions()])
+  const [{ apps, websites, works, marqueeItems, socialLinks, processSteps, technologies, companyDetails, packages }, intakeOptions] = await Promise.all([getSiteContent(), getIntakeOptions()])
   const whatsapp = whatsappLink(companyDetails.whatsapp)
 
   return (
@@ -47,7 +48,7 @@ export default async function HomePage() {
       <main>
         <BrandHero whatsapp={whatsapp} />
         <IntroSlider>
-          <WhoWeArePanel businessArms={businessArms} />
+          <WhoWeArePanel card={companyDetails.proofCard ?? defaultProofCard} projects={[...apps, ...websites, ...works]} />
           <BuiltPanel projects={featuredProjects(apps, websites, works)} />
           <WorkTogetherPanel companyDetails={companyDetails} />
         </IntroSlider>

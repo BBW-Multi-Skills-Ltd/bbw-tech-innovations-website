@@ -15,7 +15,7 @@ export default function BusinessArmsManager({ arms, setArms, onSave, onSaved }: 
   }
   return (
     <form onSubmit={submit}>
-      <div className="admin-section-heading"><p className="eyebrow">About section</p><h2>Business arms</h2><span>Edit each company’s public name, description, status, and optional website link.</span></div>
+      <div className="admin-section-heading"><p className="eyebrow">Internal</p><h2>Business arms</h2><span>Your record of each company. Not shown on the website: announce an arm when it launches.</span></div>
       <div className="admin-arm-list">
         {arms.map(arm => {
           const color = BUSINESS_ARM_STATUS_COLORS[arm.status]

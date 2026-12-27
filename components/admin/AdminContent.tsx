@@ -13,6 +13,7 @@ import ProcessManager from '@/components/admin/ProcessManager'
 import TechnologyManager from '@/components/admin/TechnologyManager'
 import PrivacyPolicyManager from '@/components/admin/PrivacyPolicyManager'
 import CompanyDetailsManager from '@/components/admin/CompanyDetailsManager'
+import ProofCardManager from '@/components/admin/ProofCardManager'
 import PackagesManager from '@/components/admin/PackagesManager'
 
 const report = (task: Promise<void>, success: string, onSaved: (message: string) => void) => {
@@ -29,6 +30,7 @@ export default function AdminContent({ tab, data, onSaved, identity, onNavigate 
   if (tab === 'websites') return <ProjectManager items={data.websites} type="website" isWork={false} onUpsert={project => report(data.persistProject(project), 'Website saved to Supabase.', onSaved)} onToggleVisibility={project => report(data.persistProjectVisibility(project.id, project.isPublished === false), project.isPublished === false ? 'Website is visible in the marketplace.' : 'Website hidden from the marketplace.', onSaved)} onDelete={id => report(data.deleteProject(id), 'Website deleted.', onSaved)} />
   if (tab === 'works') return <ProjectManager items={data.works} type="website" isWork onUpsert={project => report(data.persistProject(project), 'Client work saved to Supabase.', onSaved)} onToggleVisibility={project => report(data.persistProjectVisibility(project.id, project.isPublished === false), project.isPublished === false ? 'Client work is visible in the marketplace.' : 'Client work hidden from the marketplace.', onSaved)} onDelete={id => report(data.deleteProject(id), 'Client work deleted.', onSaved)} />
   if (tab === 'business-arms') return <BusinessArmsManager arms={data.businessArms} setArms={data.setBusinessArms} onSave={data.persistArms} onSaved={onSaved} />
+  if (tab === 'proof-card') return <ProofCardManager value={data.companyDetails} setValue={data.setCompanyDetails} onSave={data.persistCompanyDetails} onSaved={onSaved} />
   if (tab === 'marquee') return <MarqueeManager items={data.marqueeItems} setItems={data.setMarqueeItems} onSave={data.persistMarquee} onSaved={onSaved} />
   if (tab === 'social') return <SocialLinksManager links={data.socialLinks} setLinks={data.setSocialLinks} onSave={data.persistSocialLinks} onSaved={onSaved} />
   if (tab === 'process') return <ProcessManager steps={data.processSteps} setSteps={data.setProcessSteps} onSave={data.persistProcessSteps} onSaved={onSaved} />

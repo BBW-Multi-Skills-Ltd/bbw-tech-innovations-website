@@ -9,6 +9,31 @@ export interface CompanyDetails {
   location: string
   /** Optional WhatsApp number in international format (e.g. +234…); shown only when set. */
   whatsapp?: string
+  /** The homepage's proof card (admin: Homepage card). Kept here because this setting is already public: no migration. */
+  proofCard?: ProofCard
+}
+
+/** The card in the first intro panel: live work a visitor can check. */
+export interface ProofCard {
+  subtitle: string
+  label: string
+  /** Project names in a title link to their case studies. */
+  items: { title: string; text: string }[]
+  quote: string
+  quoteBy: string
+}
+
+export const MAX_PROOF_ITEMS = 5
+export const defaultProofCard: ProofCard = {
+  subtitle: 'Part of BBW Multi-Skills Ltd.',
+  label: 'Live now. Try them yourself.',
+  items: [
+    { title: 'Enzito & Prezpa', text: 'Live on Google Play' },
+    { title: 'ZinZool', text: 'Live beta, tested by real users' },
+    { title: 'Fifi Installations', text: 'Client website with WhatsApp booking' },
+  ],
+  quote: '',
+  quoteBy: '',
 }
 
 export const defaultProcessSteps: ProcessStep[] = PROCESS_STEPS

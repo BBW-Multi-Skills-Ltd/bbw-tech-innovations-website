@@ -6,7 +6,7 @@ interface Props { value: CompanyDetails; setValue: Dispatch<SetStateAction<Compa
 export default function CompanyDetailsManager({ value, setValue, onSave, onSaved }: Props) {
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    try { await onSave({ email: value.email.trim(), location: value.location.trim(), whatsapp: value.whatsapp?.trim() || undefined }); onSaved('Company details saved to Supabase.') } catch { onSaved('Could not save company details. Please try again.') }
+    try { await onSave({ ...value, email: value.email.trim(), location: value.location.trim(), whatsapp: value.whatsapp?.trim() || undefined }); onSaved('Company details saved to Supabase.') } catch { onSaved('Could not save company details. Please try again.') }
   }
   return <form className="admin-company-manager" onSubmit={submit}>
     <div className="admin-section-heading"><p className="eyebrow">Settings</p><h2>Company details</h2><span>One place for public contact details used across the website.</span></div>

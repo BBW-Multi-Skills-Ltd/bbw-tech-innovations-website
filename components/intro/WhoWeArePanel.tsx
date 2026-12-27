@@ -1,16 +1,17 @@
+import { Check } from 'lucide-react'
+import Link from 'next/link'
 import BrandLogo from '@/components/ui/BrandLogo'
-import type { BusinessArm } from '@/lib/data/company'
-import { BUSINESS_ARM_STATUS_COLORS, BUSINESS_ARM_STATUS_LABELS } from '@/lib/data/company'
+import { hasCaseStudy } from '@/lib/case-studies/data-rules'
+import type { Project } from '@/lib/data/projects'
+import type { ProofCard } from '@/lib/data/siteContent'
 import { IntroPanel } from './IntroSlider'
-
-const TECH_ARM_ID = 'bbw-tech-innovations'
 
 /**
  * Panel 1: Who we are. The former hero's headline and paragraph, beside a
- * company card: BBW Tech as the technology arm of BBW Multi-Skills Ltd and
- * the business arms as a small tree with their status.
+ * proof card: live work a visitor can check, each project linking to its case
+ * study, and an optional client quote (admin: Homepage card).
  */
-export function WhoWeArePanel({ businessArms }: { businessArms: BusinessArm[] }) {
+export function WhoWeArePanel({ card, projects }: { card: ProofCard; projects: Project[] }) {
   return (
     <IntroPanel label="1 of 3: Who we are">
       <div className="flex flex-col gap-10 stick:gap-5 min-[960px]:flex-row min-[960px]:items-center min-[960px]:gap-16">
@@ -28,46 +29,61 @@ export function WhoWeArePanel({ businessArms }: { businessArms: BusinessArm[] })
           <p className="mt-8 font-mono text-[10px] tracking-[0.18em] text-bbw-muted uppercase stick:hidden short:hidden">Built by Will. Powered by Skills.</p>
         </div>
 
-        <CompanyCard businessArms={businessArms} />
+        <CompanyCard card={card} projects={projects.filter(hasCaseStudy)} />
       </div>
     </IntroPanel>
   )
 }
 
-function CompanyCard({ businessArms }: { businessArms: BusinessArm[] }) {
+/** A title with every project name in it linked to that project's case study. */
+function LinkedTitle({ title, projects }: { title: string; projects: Project[] }) {
+  const names = projects.map(project => project.name).filter(Boolean).sort((a, b) => b.length - a.length)
+  if (!names.length) return title
+  const pattern = new RegExp(`(${names.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`)
+  return title.split(pattern).map((part, i) => {
+    const project = projects.find(item => item.name === part)
+    return project ? (
+      <Link key={i} href={`/work/${project.id}`} className="text-inherit underline decoration-bbw-border-hi underline-offset-4 transition-colors duration-200 hover:text-bbw-accent hover:decoration-bbw-accent">
+        {part}
+      </Link>
+    ) : part
+  })
+}
+
+function CompanyCard({ card, projects }: { card: ProofCard; projects: Project[] }) {
   return (
-    <div className="w-full shrink-0 rounded-[10px] border border-bbw-border bg-bbw-surface p-6 [--arms-bg:var(--bbw-surface)] stick:p-4 min-[960px]:w-[440px] min-[960px]:p-7 short:p-5">
+    <div className="w-full shrink-0 rounded-[10px] border border-bbw-border bg-bbw-surface p-6 stick:p-4 min-[960px]:w-[440px] min-[960px]:p-7 short:p-5">
       <div className="flex items-center gap-3">
         <BrandLogo width={48} height={34} />
         <div className="min-w-0">
           <p className="text-[15px] font-semibold text-bbw-fg">BBW Tech Innovations</p>
-          <p className="text-[12px] leading-snug text-bbw-muted">The technology arm of BBW Multi-Skills Ltd.</p>
+          {card.subtitle ? <p className="text-[12px] leading-snug text-bbw-muted">{card.subtitle}</p> : null}
         </div>
       </div>
 
-      <div className="mt-6 stick:mt-3 short:mt-4">
-        <p className="inline-flex rounded-md border border-bbw-border-hi bg-bbw-surface2 px-3 py-1.5 font-mono text-[10px] tracking-[0.15em] text-bbw-fg uppercase">BBW Multi-Skills Ltd — Business Arms</p>
-        <ul className="arms-tree mt-0 pt-3 stick:pt-2">
-          {businessArms.map(arm => {
-            const color = BUSINESS_ARM_STATUS_COLORS[arm.status]
-            const isTech = arm.id === TECH_ARM_ID
-            return (
-              <li key={arm.id} className="py-1 stick:py-0.5 short:py-[3px]">
-                <div className={`flex items-center gap-3 rounded-md border px-3 py-2 stick:py-1.5 ${isTech ? 'border-[rgba(41,121,255,0.45)] bg-bbw-accent-dim' : 'border-bbw-border'}`}>
-                  <span className="size-1.5 shrink-0 rounded-full" style={{ background: color }} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-medium text-bbw-fg">{arm.name}</span>
-                    <span className="block truncate text-[11px] text-bbw-muted stick:max-[767px]:hidden short:hidden">{arm.role}</span>
-                  </span>
-                  <span className="shrink-0 rounded-full border px-2 py-0.5 font-mono text-[8px] tracking-[0.08em] whitespace-nowrap uppercase" style={{ color, borderColor: `${color}55`, background: `${color}12` }}>
-                    {BUSINESS_ARM_STATUS_LABELS[arm.status]}
-                  </span>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
+      {card.label ? <p className="mt-6 font-mono text-[10px] tracking-[0.15em] text-bbw-accent uppercase stick:mt-3 short:mt-4">{card.label}</p> : null}
+      <ul className="mt-2 divide-y divide-bbw-border stick:mt-1">
+        {card.items.map((item, i) => (
+          <li key={i} className="flex items-start gap-3 py-3.5 stick:py-2 short:py-2.5">
+            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-bbw-accent-dim text-bbw-accent">
+              <Check size={12} strokeWidth={3} aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[15px] leading-snug font-semibold text-bbw-fg">
+                <LinkedTitle title={item.title} projects={projects} />
+              </span>
+              {item.text ? <span className="mt-0.5 block text-[13px] leading-snug text-bbw-muted">{item.text}</span> : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {card.quote ? (
+        <figure className="mt-3 border-t border-bbw-border pt-4 stick:mt-1 stick:pt-3">
+          <blockquote className="line-clamp-4 text-[13px] leading-[1.6] text-bbw-fg italic stick:line-clamp-2">“{card.quote}”</blockquote>
+          {card.quoteBy ? <figcaption className="mt-2 text-[12px] text-bbw-muted">{card.quoteBy}</figcaption> : null}
+        </figure>
+      ) : null}
     </div>
   )
 }
