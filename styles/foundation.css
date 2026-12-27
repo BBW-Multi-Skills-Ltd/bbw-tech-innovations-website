@@ -71,6 +71,30 @@ html.theme-transitioning *::after {
   to   { opacity: 1; }
 }
 
+/* The consultation form (components/contact/ContactForm.tsx): a full-width drawer from the right. */
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+}
+
+@keyframes drawer-out {
+  to { transform: translateX(100%); }
+}
+
+.contact-drawer {
+  animation: drawer-in 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-drawer.is-closing {
+  animation: drawer-out 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-drawer,
+  .contact-drawer.is-closing {
+    animation: none;
+  }
+}
+
 @keyframes modal-in {
   from { opacity: 0; transform: scale(0.96) translateY(16px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }

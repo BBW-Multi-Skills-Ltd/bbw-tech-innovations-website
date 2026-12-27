@@ -1,5 +1,5 @@
 import { Eyebrow } from '@/components/ui/SectionHeading'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 
 /** `whatsapp`: the wa.me link from Company details, or null (no button). */
@@ -12,7 +12,7 @@ export default function CallToActionSection({ whatsapp = null }: { whatsapp?: st
         <h2 className="mb-6 font-display text-[clamp(40px,7vw,80px)] leading-[1.02] font-bold tracking-[-0.035em] text-bbw-fg">Let&apos;s build something<br /><em className="text-bbw-accent">worth building.</em></h2>
         <p className="mx-auto mb-11 max-w-[480px] text-[17px] leading-[1.65] text-bbw-muted">Tell us about your business. We&apos;ll show you how technology can make it operate, grow, and scale.</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <StartProjectButton />
+          <ConsultationButton />
           <WhatsAppButton href={whatsapp} />
           <a href="#products" className="btn-ghost">Explore Our Products</a>
         </div>

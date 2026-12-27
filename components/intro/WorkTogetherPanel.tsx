@@ -1,5 +1,5 @@
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 import type { CompanyDetails } from '@/lib/data/siteContent'
 import { whatsappLink } from '@/lib/whatsapp'
 import { IntroPanel } from './IntroSlider'
@@ -11,16 +11,16 @@ const highlight = 'min-h-56 border-none bg-bbw-accent p-8 text-white hover:opaci
 const label = (on: boolean) => `font-mono text-[10px] tracking-[0.15em] uppercase ${on ? 'opacity-80' : 'text-bbw-muted'}`
 const title = (on: boolean) => `mt-2 flex items-center gap-2 font-display font-bold tracking-[-0.02em] stick:mt-1 ${on ? 'text-[34px] leading-tight stick:text-[24px] min-[960px]:text-[40px]' : 'text-[26px] text-bbw-fg stick:text-[20px]'}`
 
-/** "Start a Project": opens the contact form. */
+/** "Book a Consultation": slides in the contact form. */
 function MessageTile({ email, highlighted }: { email: string; highlighted: boolean }) {
   return (
-    <StartProjectButton className={`${tile} cursor-pointer ${highlighted ? highlight : plain}`}>
-      <span className={label(highlighted)}>Start a Project</span>
+    <ConsultationButton className={`${tile} cursor-pointer ${highlighted ? highlight : plain}`}>
+      <span className={label(highlighted)}>Not sure where to start?</span>
       <span className={title(highlighted)}>
-        Type a Message <ArrowRight size={20} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+        Book a Consultation <ArrowRight size={20} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
       </span>
       <span className={`mt-auto pt-4 font-mono text-[11px] tracking-[0.08em] stick:pt-1 ${highlighted ? 'opacity-80' : 'text-bbw-muted'}`}>{email}</span>
-    </StartProjectButton>
+    </ConsultationButton>
   )
 }
 
@@ -39,7 +39,7 @@ function WhatsAppTile({ href, number }: { href: string; number: string }) {
 
 /**
  * Panel 3: Let's work together. WhatsApp (when set in Company details) is the
- * highlighted tile beside "Type a Message"; without it, "Type a Message" is the
+ * highlighted tile beside "Book a Consultation"; without it, "Book a Consultation" is the
  * highlight. Only real details.
  */
 export function WorkTogetherPanel({ companyDetails }: { companyDetails: CompanyDetails }) {

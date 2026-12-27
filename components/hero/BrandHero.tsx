@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useCallback, useRef, useState } from 'react'
 import { InlineScript } from '@/components/InlineScript'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { FlatLogo } from '@/components/logo3d/FlatLogo'
 import { SceneBoundary } from '@/components/logo3d/SceneBoundary'
@@ -134,7 +134,7 @@ export default function BrandHero({ whatsapp = null }: { whatsapp?: string | nul
             </p>
           </div>
           <div className="gh-rise flex shrink-0 flex-wrap gap-2.5 min-[400px]:gap-3 min-[640px]:flex-nowrap">
-            <StartProjectButton className="btn-primary flex-1 justify-center whitespace-nowrap px-5 min-[640px]:flex-none min-[640px]:px-7" />
+            <ConsultationButton className="btn-primary flex-1 justify-center whitespace-nowrap px-5 min-[640px]:flex-none min-[640px]:px-7" />
             <a href="#work" className="btn-ghost flex-1 justify-center whitespace-nowrap px-5 min-[640px]:flex-none min-[640px]:px-7">Our Work</a>
             {/* Phones: its own full-width row under the two buttons. */}
             <WhatsAppButton href={whatsapp} className="btn-ghost basis-full justify-center whitespace-nowrap px-5 min-[640px]:basis-auto min-[640px]:px-7" />

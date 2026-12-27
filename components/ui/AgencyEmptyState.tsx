@@ -6,7 +6,7 @@ interface AgencyEmptyStateProps {
   actionLabel?: string
 }
 
-export default function AgencyEmptyState({ title, description, actionLabel = 'Start a project' }: AgencyEmptyStateProps) {
+export default function AgencyEmptyState({ title, description, actionLabel = 'Book a consultation' }: AgencyEmptyStateProps) {
   return (
     <div className="agency-empty-state grid min-h-[210px] place-items-center rounded-[10px] border border-dashed border-bbw-border bg-bbw-surface2 px-6 py-8 text-center">
       <div className="max-w-[440px]">

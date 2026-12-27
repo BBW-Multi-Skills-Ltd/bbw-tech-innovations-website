@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { IntakeOption } from '@/lib/bbwflow/options'
 
-/** The "Start a project" form's fields, in the contact form's look (labels in mono caps, underlined inputs). */
+/** The consultation form's fields, in the contact form's look (labels in mono caps, underlined inputs). */
 const labelClass = 'mb-0.5 block font-mono text-[10px] tracking-[0.15em] text-bbw-muted uppercase'
 const inputClass = 'w-full border-0 border-b bg-transparent py-3.5 font-sans text-[15px] text-bbw-fg outline-none transition-[border-color,box-shadow] focus:border-bbw-accent focus:shadow-[0_1px_0_0_var(--bbw-accent)]'
 const lineClass = (error?: string) => (error ? 'border-[#ef4444]' : 'border-bbw-border-hi')
@@ -78,7 +78,7 @@ export function ProjectMessageField({ value, onChange, error }: { value: string;
   const errorId = 'message-error'
   return (
     <label className="block">
-      <span className={`${labelClass} mb-2`}>Tell us about your project</span>
+      <span className={`${labelClass} mb-2`}>What would you like help with?</span>
       <textarea
         name="message"
         required
@@ -87,7 +87,7 @@ export function ProjectMessageField({ value, onChange, error }: { value: string;
         rows={5}
         value={value}
         onChange={event => onChange(event.target.value)}
-        placeholder="Tell us about your business, the problem you're solving, and what you need built…"
+        placeholder="Tell us about your business and the problem you want to solve. It’s fine if you don’t have a project in mind yet."
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={`w-full resize-y rounded-md border bg-bbw-surface p-3.5 font-sans text-sm leading-[1.6] text-bbw-fg outline-none transition-[border-color,box-shadow] focus:border-bbw-accent focus:shadow-[0_0_0_1px_var(--bbw-accent)] ${error ? 'border-[#ef4444]' : 'border-bbw-border-hi'}`}

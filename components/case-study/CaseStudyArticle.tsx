@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { BackLink } from '@/components/BackLink'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 import { DrawnScreen } from '@/components/projects/DrawnScreen'
 import { projectDevices } from '@/lib/project-types'
 import type { Block } from '@/lib/case-studies/types'
@@ -80,7 +80,7 @@ function StartProject() {
         Tell us about your business. We&apos;ll show you how technology can make it operate, grow, and scale.
       </p>
       <div className="mt-9 flex justify-center">
-        <StartProjectButton />
+        <ConsultationButton />
       </div>
     </aside>
   )

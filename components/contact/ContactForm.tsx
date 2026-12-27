@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { startProject, type StartProjectField } from '@/app/actions/start-project'
-import ContactHeader from '@/components/contact/ContactHeader'
+import { CloseButton, ContactIntro } from '@/components/contact/ContactIntro'
 import ContactSuccess from '@/components/contact/ContactSuccess'
 import { ProjectMessageField, SelectField, TextField } from '@/components/contact/StartProjectFields'
 import { useDialogFocus } from '@/components/ui/useDialogFocus'
@@ -15,10 +15,12 @@ type Sent = { briefUrl: string | null; emailed: boolean }
 const empty: Values = { name: '', businessName: '', email: '', whatsapp: '', projectType: '', budget: '', message: '' }
 const CONTACT_MISSING = 'Add an email address or a WhatsApp number.'
 const SEND_FAILED = 'We could not send your enquiry. Please try again.'
+const SLIDE_MS = 320
 const LIMITED = 'Too many enquiries from this device. Please try again in a few minutes.'
 
 /**
- * "Start a project": a short form that goes to BBWFlow (the server action
+ * "Book a Consultation": a full-width drawer that slides in from the right with
+ * a short form that goes to BBWFlow (the server action
  * falls back to our enquiries inbox). One idempotency key per submission,
  * kept while the visitor retries the same answers and replaced as soon as
  * they change anything, so a retry never creates a second lead.
@@ -30,14 +32,22 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
   const [sent, setSent] = useState<Sent | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [trap, setTrap] = useState('')
+  const [closing, setClosing] = useState(false)
   const submissionKey = useRef<string | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   useDialogFocus(dialogRef, open)
 
-  const handleClose = useCallback(() => {
-    setValues(empty); setErrors({}); setFormError(''); setSent(null); submissionKey.current = null
-    onClose()
-  }, [onClose])
+  // Slides out, then unmounts (HomeShell), which clears the form.
+  const handleClose = useCallback(() => setClosing(true), [])
+  useEffect(() => {
+    if (!closing) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = window.setTimeout(onClose, still ? 0 : SLIDE_MS)
+    return () => window.clearTimeout(timer)
+  }, [closing, onClose])
+
+  // BBWFlow's "other" also covers visitors who don't know what they need yet (same value, friendlier words).
+  const needs = useMemo(() => options.projectTypes.map(option => (option.value === 'other' ? { ...option, label: 'Not sure yet / something else' } : option)), [options.projectTypes])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -88,21 +98,29 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
   }
 
   return (
-    <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="contact-title" style={{ position: 'fixed', inset: 0, zIndex: 500, background: 'color-mix(in srgb, var(--bbw-bg) 96%, transparent)', backdropFilter: 'blur(24px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(41,121,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(41,121,255,0.03) 1px, transparent 1px)', backgroundSize: '48px 48px', pointerEvents: 'none' }} />
-      <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
-        <ContactHeader onClose={handleClose} />
+    <div
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-title"
+      data-lenis-prevent
+      className={`contact-drawer fixed inset-0 z-500 overflow-y-auto overscroll-contain bg-bbw-bg text-bbw-fg outline-none ${closing ? 'is-closing' : ''}`}
+    >
+      <CloseButton onClose={handleClose} />
+      <div className="mx-auto grid min-h-full w-full max-w-[1200px] content-start gap-10 px-5 pt-20 pb-12 min-[640px]:px-10 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:content-center min-[960px]:gap-20">
+        <ContactIntro />
         {sent ? <ContactSuccess briefUrl={sent.briefUrl} emailed={sent.emailed} /> : (
           <form onSubmit={submit}>
-            <div className="flex flex-col gap-2">
+            <div className="grid gap-x-8 gap-y-5 min-[640px]:grid-cols-2">
               <TextField name="name" label="Full Name" value={values.name} onChange={update('name')} error={errors.name} placeholder="Your full name" autoComplete="name" required minLength={2} maxLength={120} />
               <TextField name="businessName" label="Business Name (optional)" value={values.businessName} onChange={update('businessName')} error={errors.businessName} autoComplete="organization" maxLength={160} />
               <TextField name="email" label="Email Address" type="email" value={values.email} onChange={update('email')} error={errors.email} placeholder="your@email.com" autoComplete="email" maxLength={320} />
               <TextField name="whatsapp" label="WhatsApp Number" type="tel" value={values.whatsapp} onChange={update('whatsapp')} error={errors.whatsapp} placeholder="+234 800 000 0000" autoComplete="tel" maxLength={40} pattern="\+?[0-9][0-9 ()\-]{5,38}" />
-              <p className="mt-1 font-mono text-[11px] tracking-[0.04em] text-bbw-muted">Give us an email address or a WhatsApp number (at least one).</p>
             </div>
-            <div className="mt-8 mb-8 grid gap-6 min-[520px]:grid-cols-2">
-              <SelectField name="projectType" label="Project Type" value={values.projectType} onChange={update('projectType')} options={options.projectTypes} error={errors.projectType} />
+            <p className="mt-3 text-[12px] text-bbw-muted">Give us an email address or a WhatsApp number (at least one).</p>
+            <div className="mt-6 mb-7 grid gap-x-8 gap-y-5 min-[640px]:grid-cols-2">
+              <SelectField name="projectType" label="What do you need?" value={values.projectType} onChange={update('projectType')} options={needs} error={errors.projectType} />
               <SelectField name="budget" label="Budget" value={values.budget} onChange={update('budget')} options={options.budgets} error={errors.budget} />
             </div>
             <ProjectMessageField value={values.message} onChange={update('message')} error={errors.message} />
@@ -110,10 +128,9 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
             <div aria-hidden="true" style={{ position: 'absolute', left: -10000, width: 1, height: 1, overflow: 'hidden' }}>
               <label>Website<input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={event => setTrap(event.target.value)} /></label>
             </div>
-            {formError && <p role="alert" className="mt-6 text-center text-[12px] text-[#ef4444]">{formError}</p>}
-            <p className="mt-6 mb-6 text-center font-mono text-[11px] tracking-[0.08em] text-bbw-muted">Your enquiry is sent securely. We’ll reply by email or phone.</p>
-            <button type="submit" disabled={isSubmitting} className="w-full cursor-pointer rounded-md border-0 bg-bbw-accent p-[15px] text-[15px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50">
-              {isSubmitting ? 'Sending…' : 'Send Enquiry →'}
+            {formError && <p role="alert" className="mt-5 text-[13px] text-[#ef4444]">{formError}</p>}
+            <button type="submit" disabled={isSubmitting} className="mt-6 w-full cursor-pointer rounded-md border-0 bg-bbw-accent p-[15px] text-[15px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50">
+              {isSubmitting ? 'Sending…' : 'Request a Consultation →'}
             </button>
           </form>
         )}

@@ -63,7 +63,7 @@ export default function Header() {
         </div>
         <div className="flex items-center gap-3">
           <ThemeToggle dark={dark} onToggle={toggleTheme} />
-          <button type="button" onClick={() => openContact()} className="btn-primary nav-cta px-5! py-[9px]! text-[13px]!">Start a Project →</button>
+          <button type="button" onClick={() => openContact()} className="btn-primary nav-cta px-5! py-[9px]! text-[13px]!">Book a Consultation →</button>
           <button ref={menuButton} type="button" className="mobile-menu-btn flex cursor-pointer items-center border-none bg-transparent p-1 text-bbw-fg" aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(open => !open)}>
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               {mobileOpen ? <><line x1="4" y1="4" x2="18" y2="18" /><line x1="18" y1="4" x2="4" y2="18" /></> : <><line x1="3" y1="7" x2="19" y2="7" /><line x1="3" y1="11" x2="19" y2="11" /><line x1="3" y1="15" x2="19" y2="15" /></>}
@@ -78,7 +78,7 @@ export default function Header() {
             return <a key={label} href={`/#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={event => { navigateToSection(event, id); setMobileOpen(false) }} className={`border-b border-bbw-border py-4 font-display text-[22px] font-medium no-underline ${activeSection === id ? 'text-bbw-accent' : 'text-bbw-fg'}`}>{label}</a>
           })}
           <Link href="/#contact" onClick={() => setMobileOpen(false)} className="border-b border-bbw-border py-4 font-display text-[22px] font-medium text-bbw-fg no-underline">Contact</Link>
-          <button type="button" className="btn-primary mt-8 justify-center" onClick={() => { setMobileOpen(false); openContact() }}>Start a Project →</button>
+          <button type="button" className="btn-primary mt-8 justify-center" onClick={() => { setMobileOpen(false); openContact() }}>Book a Consultation →</button>
           <Link href="/admin" onClick={() => setMobileOpen(false)} className="mt-auto self-start pt-7 font-mono text-[9px] tracking-[0.12em] text-bbw-muted uppercase no-underline opacity-70">Admin access only</Link>
         </div>
       )}

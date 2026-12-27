@@ -17,8 +17,8 @@ export function useSiteActions() {
   return actions
 }
 
-/** "Start a Project" buttons: open the contact form. */
-export function StartProjectButton({ className = 'btn-primary', style, children = 'Start a Project →' }: { className?: string; style?: CSSProperties; children?: ReactNode }) {
+/** "Book a Consultation" buttons: slide in the contact form. */
+export function ConsultationButton({ className = 'btn-primary', style, children = 'Book a Consultation →' }: { className?: string; style?: CSSProperties; children?: ReactNode }) {
   const { openContact } = useSiteActions()
   return <button type="button" onClick={() => openContact()} className={className} style={style}>{children}</button>
 }

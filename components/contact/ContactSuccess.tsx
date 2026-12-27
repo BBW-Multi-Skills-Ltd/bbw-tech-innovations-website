@@ -12,8 +12,8 @@ export default function ContactSuccess({ briefUrl, emailed }: { briefUrl: string
       <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(41,121,255,0.12)', border: '1px solid rgba(41,121,255,0.3)', display: 'grid', placeItems: 'center', margin: '0 auto 24px', color: ACCENT }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
       </div>
-      <h3 style={{ ...display, fontSize: 24, fontWeight: 700, color: FG, marginBottom: 12 }}>Enquiry received</h3>
-      <p style={{ color: MUTED, fontSize: 14, lineHeight: 1.7, marginBottom: briefUrl ? 28 : 8 }}>Thank you. The BBW Tech team will review your enquiry and reply soon.</p>
+      <h3 style={{ ...display, fontSize: 24, fontWeight: 700, color: FG, marginBottom: 12 }}>Request received</h3>
+      <p style={{ color: MUTED, fontSize: 14, lineHeight: 1.7, marginBottom: briefUrl ? 28 : 8 }}>Thank you. The BBW Tech team will read your message and reply to arrange a time to talk.</p>
       {briefUrl ? (
         <>
           <a href={briefUrl} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center gap-2 px-6 py-3 text-[15px]">

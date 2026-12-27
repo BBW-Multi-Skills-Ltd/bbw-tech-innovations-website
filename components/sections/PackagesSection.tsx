@@ -1,5 +1,5 @@
 import { Check, MessageCircle } from 'lucide-react'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 import { Reveal } from '@/components/Reveal'
 import SectionHeading, { Eyebrow } from '@/components/ui/SectionHeading'
 import type { ServicePackage } from '@/lib/data/packages'
@@ -10,7 +10,7 @@ const button = 'btn-primary mt-8 w-full justify-center gap-2 px-5 py-3 text-[14p
 
 /**
  * A package's button. A link set in the admin wins; otherwise WhatsApp with a
- * message naming the package; without a WhatsApp number, the Start a Project
+ * message naming the package; without a WhatsApp number, the consultation
  * form.
  */
 function PackageButton({ pkg, whatsapp }: { pkg: ServicePackage; whatsapp?: string }) {
@@ -20,7 +20,7 @@ function PackageButton({ pkg, whatsapp }: { pkg: ServicePackage; whatsapp?: stri
     const external = /^https?:\/\//i.test(href)
     return (
       <a href={href} className={button} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-        {pkg.buttonText || 'Start a Project'}
+        {pkg.buttonText || 'Book a Consultation'}
       </a>
     )
   }
@@ -34,7 +34,7 @@ function PackageButton({ pkg, whatsapp }: { pkg: ServicePackage; whatsapp?: stri
       </a>
     )
   }
-  return <StartProjectButton className={button}>{pkg.buttonText || 'Start a Project'}</StartProjectButton>
+  return <ConsultationButton className={button}>{pkg.buttonText || 'Book a Consultation'}</ConsultationButton>
 }
 
 /**

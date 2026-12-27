@@ -7,9 +7,9 @@ export interface ServicePackage {
   items: string[]
   /** As typed in the admin (e.g. "From ₦500,000"). Empty hides the price line. */
   price: string
-  /** Empty: "Chat on WhatsApp" (or "Start a Project" without a WhatsApp number). */
+  /** Empty: "Chat on WhatsApp" (or "Book a Consultation" without a WhatsApp number). */
   buttonText: string
-  /** Empty: WhatsApp with a message naming the package (or the Start a Project form). */
+  /** Empty: WhatsApp with a message naming the package (or the consultation form). */
   buttonLink: string
   isPublished: boolean
 }

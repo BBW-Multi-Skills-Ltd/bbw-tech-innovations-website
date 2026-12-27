@@ -5,7 +5,7 @@ import type { CompanyDetails } from '@/lib/data/siteContent'
 import BrandLogo from '@/components/ui/BrandLogo'
 import { hasCaseStudy } from '@/lib/case-studies/data'
 import SocialIcon from '@/components/ui/SocialIcon'
-import { StartProjectButton } from '@/components/home/SiteActions'
+import { ConsultationButton } from '@/components/home/SiteActions'
 
 function footerHref(heading: string, label: string) {
   if (heading === 'Solutions') return '#solutions'
@@ -41,7 +41,7 @@ export default function Footer({ products, socialLinks, companyDetails }: { prod
             </div>
             <p className="max-w-[200px] text-[13px] leading-[1.65] text-bbw-muted">Built by Will.<br />Powered by Skills.</p>
             <p className="mt-3.5 font-mono text-[11px] tracking-[0.08em] text-bbw-muted">A BBW Multi-Skills Ltd Company</p>
-            <StartProjectButton className="mt-5 cursor-pointer rounded border-none bg-bbw-accent px-[18px] py-[9px] text-[13px] font-semibold text-white" />
+            <ConsultationButton className="mt-5 cursor-pointer rounded border-none bg-bbw-accent px-[18px] py-[9px] text-[13px] font-semibold text-white" />
             <div className="footer-social-links" aria-label="BBW Tech social media">
               {socialLinks.filter(link => link.isEnabled && link.url).map(link => <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`Follow BBW Tech on ${link.platform}`} title={link.platform}><SocialIcon platform={link.platform} /></a>)}
             </div>
