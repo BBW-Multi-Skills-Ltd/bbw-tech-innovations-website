@@ -7,9 +7,10 @@ import { WorkTogetherPanel } from '@/components/intro/WorkTogetherPanel'
 import Footer from '@/components/layout/Footer'
 import AboutSection from '@/components/sections/AboutSection'
 import CallToActionSection from '@/components/sections/CallToActionSection'
+import FaqSection from '@/components/sections/FaqSection'
 import PackagesSection from '@/components/sections/PackagesSection'
 import { whatsappLink } from '@/lib/whatsapp'
-import { defaultProofCard } from '@/lib/data/siteContent'
+import { defaultProofCard, shownFaqs } from '@/lib/data/siteContent'
 import ProblemSection from '@/components/sections/ProblemSection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import SolutionsSection from '@/components/sections/SolutionsSection'
@@ -51,6 +52,7 @@ export default async function HomePage() {
         <ProcessSection steps={processSteps} />
         <TechnologySection technologies={technologies} />
         <AboutSection />
+        <FaqSection faqs={shownFaqs(companyDetails)} />
         <CallToActionSection whatsapp={whatsapp} />
       </main>
       <Footer products={[...apps, ...websites]} socialLinks={socialLinks} companyDetails={companyDetails} />

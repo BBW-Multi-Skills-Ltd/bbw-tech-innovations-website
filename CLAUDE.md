@@ -154,6 +154,7 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 - `/llms.txt` (`app/llms.txt/route.ts`): plain summary for AI tools from the content (tag `content`), placeholders left out.
 - Headings with a `<br />` need `{' '}` before it, or Google and screen readers read the words joined ("businessstuck").
 - **Google Analytics 4**: `components/privacy/GoogleAnalytics.tsx` (in HomeShell) loads gtag only when the cookie banner's **Analytics** choice is on, never in a frame; turning it off clears the _ga cookies and reloads. Off until `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set (`lib/analytics.ts`: `GA_ID`, `track()`); a sent consultation request sends `generate_lead`. CSP allows googletagmanager.com and *.google-analytics.com / *.analytics.google.com. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` adds Search Console's HTML tag.
+- **FAQ** (homepage section after About, `components/sections/FaqSection.tsx`, native `<details>`): stored as `company_details.faqs` in `site_settings` (publicly readable, no migration), edited in Admin → FAQ (`FaqManager`). Until the first save it shows `defaultFaqs` (`lib/data/siteContent.ts`, `shownFaqs()`). Also in the homepage JSON-LD (FAQPage) and `/llms.txt`.
 
 ### Other
 

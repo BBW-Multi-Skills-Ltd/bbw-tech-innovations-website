@@ -11,7 +11,43 @@ export interface CompanyDetails {
   whatsapp?: string
   /** The homepage's proof card (admin: Homepage card). Kept here because this setting is already public: no migration. */
   proofCard?: ProofCard
+  /** The homepage FAQ (admin: FAQ). Same reason: this setting is public, so no migration. Unset: `defaultFaqs`; empty: no FAQ section. */
+  faqs?: Faq[]
 }
+
+export interface Faq { question: string; answer: string }
+
+/** The FAQ until it is saved in the admin: the owner's answers (from his portfolio), in BBW's "we" voice. */
+export const defaultFaqs: Faq[] = [
+  {
+    question: 'What kinds of projects do you take on?',
+    answer: 'We build business websites, CRMs, CMSs, management platforms, internal workforce tools, booking and ordering systems, mobile apps, PWAs and backends. If your business needs a system, we can build it. We can also fix or improve an existing app or website. Our focus is complete products: design, build, launch and support.',
+  },
+  {
+    question: 'How do you price a project?',
+    answer: 'We quote per project, not hourly. Every project is different, so we first understand what you need, then give you one clear price before we start. Payment is in milestones: a deposit to begin, a payment at the midpoint, and the final payment before launch.',
+  },
+  {
+    question: 'How long does a project take?',
+    answer: 'A small business website typically takes 1–3 weeks. A mobile app typically takes 4–8 weeks, depending on features. For example, Prezpa went from idea to Google Play in about six weeks. We give you a clear timeline before we start and update you at every stage.',
+  },
+  {
+    question: 'Do you work with clients outside Nigeria?',
+    answer: 'Yes, we work with clients outside Nigeria, fully remotely. We are based in Ibadan, Nigeria (WAT, UTC+1), which overlaps well with UK and European working hours. We communicate by WhatsApp, email and video calls, and payment details are agreed before the project starts.',
+  },
+  {
+    question: 'Can we meet in person?',
+    answer: 'Yes. We meet clients in Ibadan and Lagos, and most meetings happen on Google Meet.',
+  },
+  {
+    question: 'Do you offer support after launch?',
+    answer: 'Yes. After launch we offer support and maintenance: fixing issues, small updates and guidance on using your product. The support period and cost are agreed in your project quote, and ongoing maintenance can be arranged monthly.',
+  },
+]
+
+/** The FAQ the site shows: saved answers (empty ones dropped), else the defaults. */
+export const shownFaqs = (details: Pick<CompanyDetails, 'faqs'>): Faq[] =>
+  (details.faqs ?? defaultFaqs).filter(faq => faq.question.trim() && faq.answer.trim())
 
 /** The card in the first intro panel: live work a visitor can check. */
 export interface ProofCard {

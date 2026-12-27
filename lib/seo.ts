@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { Project } from '@/lib/data/projects'
 import { SERVICES, TECHNOLOGIES } from '@/lib/content/site'
+import { shownFaqs } from '@/lib/data/siteContent'
 import type { SiteContent } from '@/lib/site-content'
 import { SITE_URL } from '@/lib/site-url'
 
@@ -56,6 +57,7 @@ export function homeJsonLd({ companyDetails, socialLinks }: Pick<SiteContent, 'c
   const telephone = phone(companyDetails.whatsapp)
   const email = companyDetails.email?.trim()
   const place = address(companyDetails.location ?? '')
+  const faqs = shownFaqs(companyDetails)
 
   return {
     '@context': 'https://schema.org',
@@ -90,6 +92,14 @@ export function homeJsonLd({ companyDetails, socialLinks }: Pick<SiteContent, 'c
         },
       },
       { '@type': 'WebSite', '@id': WEBSITE_ID, name: SITE_NAME, url: SITE_URL, inLanguage: 'en', publisher: { '@id': ORG_ID } },
+      // The homepage FAQ, exactly as shown on the page.
+      ...(faqs.length
+        ? [{
+            '@type': 'FAQPage',
+            url: `${SITE_URL}/#faq`,
+            mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+          }]
+        : []),
     ],
   }
 }

@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { getCaseStudySlugs } from '@/lib/case-studies/data'
 import { liveSiteUrl } from '@/lib/case-studies/from-project'
 import { realValue } from '@/lib/case-studies/text'
+import { shownFaqs } from '@/lib/data/siteContent'
 import { COMPANY_PILLARS, SERVICES, TECHNOLOGIES } from '@/lib/content/site'
 import { HOME_DESCRIPTION, SITE_NAME } from '@/lib/seo'
 import { CONTENT_TAG, getSiteContent } from '@/lib/site-content'
@@ -62,6 +63,12 @@ async function summary() {
   for (const pillar of COMPANY_PILLARS) lines.push(`- ${pillar.label}: ${pillar.text}`)
   lines.push(`- Tools we use: ${TECHNOLOGIES.filter(tech => tech !== 'And more').join(', ')}`)
   lines.push('')
+
+  const faqs = shownFaqs(companyDetails)
+  if (faqs.length) {
+    lines.push('## Working with BBW Tech (FAQ)', '')
+    for (const faq of faqs) lines.push(`### ${faq.question}`, '', faq.answer, '')
+  }
 
   lines.push('## Contact', '')
   lines.push(`- Website: ${SITE_URL} (Book a Consultation form on every page)`)
