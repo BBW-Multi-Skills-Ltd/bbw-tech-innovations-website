@@ -69,19 +69,23 @@ export type Devices = {
   hero: 'phone' | 'desktop' | 'both'
   /** Feature journeys: phone or laptop frames, or a Phone / Desktop toggle. */
   journeys: 'phone' | 'desktop' | 'both'
+  /** With the toggle: the device its journeys open on (the project's setting). */
+  start: 'phone' | 'desktop'
 }
 
 /**
  * The frames a case study uses. Combined projects show both devices in the
  * cover; their journeys get the toggle only when the website is the same
- * product (otherwise the app's flows, on the phone).
+ * product (otherwise the app's flows, on the phone), opening on the project's
+ * journeyStart (phone unless set to desktop).
  */
-export function devicesFor(type: string, webRole: string | null | undefined): Devices {
-  if (type === 'website') return { hero: 'desktop', journeys: 'desktop' }
-  if (isCombined(type)) return { hero: 'both', journeys: webRole === 'product' ? 'both' : 'phone' }
-  return { hero: 'phone', journeys: 'phone' }
+export function devicesFor(type: string, webRole: string | null | undefined, journeyStart?: string | null): Devices {
+  const start = journeyStart === 'desktop' ? 'desktop' : 'phone'
+  if (type === 'website') return { hero: 'desktop', journeys: 'desktop', start }
+  if (isCombined(type)) return { hero: 'both', journeys: webRole === 'product' ? 'both' : 'phone', start }
+  return { hero: 'phone', journeys: 'phone', start }
 }
 
 /** devicesFor, for a project. */
-export const projectDevices = (project: Pick<Project, 'projectType' | 'type' | 'badge' | 'webRole'>) =>
-  devicesFor(projectTypeOf(project), project.webRole)
+export const projectDevices = (project: Pick<Project, 'projectType' | 'type' | 'badge' | 'webRole' | 'journeyStart'>) =>
+  devicesFor(projectTypeOf(project), project.webRole, project.journeyStart)

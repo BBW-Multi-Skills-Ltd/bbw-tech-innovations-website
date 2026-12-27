@@ -29,7 +29,7 @@ const frameSize: Record<FrameKind, string> = {
 /** One row of facts on wide screens (up to five across), so no cell is left empty. */
 const WIDE_FACT_COLUMNS = ['', 'min-[1100px]:grid-cols-1', 'min-[1100px]:grid-cols-2', 'min-[1100px]:grid-cols-3', 'min-[1100px]:grid-cols-4', 'min-[1100px]:grid-cols-5']
 
-const PHONE_ONLY: Devices = { hero: 'phone', journeys: 'phone' }
+const PHONE_ONLY: Devices = { hero: 'phone', journeys: 'phone', start: 'phone' }
 
 const tile = 'rounded-[10px] border border-bbw-border bg-bbw-surface'
 const label = 'font-mono text-[11px] tracking-[0.14em] text-bbw-muted uppercase'
@@ -70,7 +70,7 @@ export function CaseStudyBlock({ block, section, devices = PHONE_ONLY, lazyDiagr
     case 'groups':
       return <GroupsBlock data={block.data} section={section} />
     case 'flow':
-      return <FlowBlock data={block.data} section={section} device={devices.journeys} emptyFrames={editor} />
+      return <FlowBlock data={block.data} section={section} device={devices.journeys} start={devices.start} emptyFrames={editor} />
     case 'video':
       return <VideoBlock data={block.data} section={section} devices={devices} />
     case 'stack_table':
@@ -365,7 +365,7 @@ function GroupsReadThrough({ data, section }: { data: BlockData['groups']; secti
   )
 }
 
-function FlowBlock({ data, section, device, emptyFrames }: { data: BlockData['flow']; section: SectionRole; device: Devices['journeys']; emptyFrames: boolean }) {
+function FlowBlock({ data, section, device, start, emptyFrames }: { data: BlockData['flow']; section: SectionRole; device: Devices['journeys']; start: Devices['start']; emptyFrames: boolean }) {
   if (!data.steps.length) return null
   return (
     <div>
@@ -374,7 +374,7 @@ function FlowBlock({ data, section, device, emptyFrames }: { data: BlockData['fl
         <p className="font-mono text-[11px] tracking-[0.14em] text-bbw-accent uppercase">Feature {data.number.padStart(2, '0')}</p>
         <h3 className="mt-3 font-display text-[clamp(28px,3vw,42px)] leading-[1.04] font-bold tracking-[-0.03em] text-bbw-fg">{data.title}</h3>
         {data.intro ? <p className={`mt-4 max-w-[60ch] ${bodyText}`}>{data.intro}</p> : null}
-        {device === 'both' ? <JourneyDeviceToggle /> : null}
+        {device === 'both' ? <JourneyDeviceToggle start={start} /> : null}
       </Reveal>
       <FlowJourney title={data.title} steps={data.steps} device={device} emptyFrames={emptyFrames} />
       {data.note ? <p className="mt-10 max-w-[65ch] text-[15px] leading-relaxed text-bbw-muted">{data.note}</p> : null}

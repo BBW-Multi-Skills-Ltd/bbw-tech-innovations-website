@@ -257,7 +257,7 @@ export function CaseStudyStudio({ project, onClose }: { project: Project; onClos
         ) : <p className="admin-empty-state">The phone preview shows the live page, and this project’s page isn’t public.</p>
       ) : (
         // The canvas: the public page's own cover, sections and blocks.
-        <div className={`overflow-hidden rounded-lg border border-bbw-border-hi bg-bbw-bg pb-16 ${hasRows ? '' : 'opacity-80'}`}>
+        <div data-journey-device={devices.start} className={`overflow-hidden rounded-lg border border-bbw-border-hi bg-bbw-bg pb-16 ${hasRows ? '' : 'opacity-80'}`}>
           {cover?.type === 'cover' ? (
             hasRows ? wrap(cover, <CoverView project={project} data={cover.data} />) : <CoverView project={project} data={cover.data} />
           ) : (

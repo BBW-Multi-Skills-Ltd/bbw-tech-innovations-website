@@ -78,6 +78,8 @@ export interface Project {
   projectType?: KindOfProject
   /** Combined types only: is the website the product too, or its marketing site? */
   webRole?: WebRole | null
+  /** Same product on web and app: the device the case study's Phone / Desktop toggle opens on (phone unless desktop). */
+  journeyStart?: 'phone' | 'desktop' | null
   year: string
   badge?: WorkBadge  // for client works
   demoVideoUrl?: string

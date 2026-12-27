@@ -36,7 +36,7 @@ export function CaseStudyArticle({ project, blocks, next }: { project: Project; 
   const cover = blocks.find(block => block.type === 'cover')
 
   return (
-    <article>
+    <article data-journey-device={devices.start}>
       {cover?.type === 'cover' ? (
         <Cover
           name={project.name}

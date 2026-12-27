@@ -28,7 +28,7 @@
 
 /* Feature journeys for projects with both a phone and a laptop
    (components/case-study/FlowJourney.tsx, device "both"; the Phone / Desktop
-   toggle sets <html data-journey-device>). Phone by default. */
+   toggle sets data-journey-device on the case study). Phone by default. */
 .journey-both {
   --sw: clamp(150px, 13vw, 184px);
   --mw: 104px;
@@ -38,16 +38,16 @@
   display: none;
 }
 
-:root[data-journey-device="desktop"] .journey-both {
+[data-journey-device="desktop"] .journey-both {
   --sw: clamp(260px, 28vw, 400px);
   --mw: 150px;
 }
 
-:root[data-journey-device="desktop"] .journey-both .jd-phone {
+[data-journey-device="desktop"] .journey-both .jd-phone {
   display: none;
 }
 
-:root[data-journey-device="desktop"] .journey-both .jd-desktop {
+[data-journey-device="desktop"] .journey-both .jd-desktop {
   display: block;
 }
 
