@@ -7,6 +7,7 @@ import { getIntakeOptions } from '@/lib/bbwflow/intake'
 import { getCaseStudy, getCaseStudySlugs } from '@/lib/case-studies/data'
 import { shownText } from '@/lib/case-studies/text'
 import { getSiteContent } from '@/lib/site-content'
+import { caseStudyJsonLd, jsonLdHtml, SITE_NAME } from '@/lib/seo'
 
 // Unknown slugs wait for the full render, so notFound() sends a real 404.
 export const ensureStatic = 'navigation'
@@ -21,12 +22,15 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
   if (!study) return {}
   const { project } = study
   const description = shownText(project.shortDesc) ?? shownText(project.tagline) ?? undefined
+  // "Prezpa · Case study | BBW Tech Innovations": says what the page is in search results.
+  const title = `${project.name} · Case study`
   return {
-    title: project.name,
+    title,
     description,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { type: 'article', url: `/work/${slug}`, title: `${project.name} | BBW Tech Innovations`, description },
-    twitter: { title: `${project.name} | BBW Tech Innovations`, description },
+    // The share image is this page's own (opengraph-image.tsx beside it).
+    openGraph: { type: 'article', url: `/work/${slug}`, siteName: SITE_NAME, locale: 'en_NG', title: `${title} | ${SITE_NAME}`, description },
+    twitter: { card: 'summary_large_image', title: `${title} | ${SITE_NAME}`, description },
   }
 }
 
@@ -60,5 +64,11 @@ async function CaseStudy({ params }: { params: PageProps<'/work/[slug]'>['params
   const { slug } = await params
   const study = await getCaseStudy(slug)
   if (!study) notFound()
-  return <CaseStudyArticle project={study.project} blocks={study.blocks} next={study.next} />
+  const description = shownText(study.project.shortDesc) ?? shownText(study.project.tagline) ?? undefined
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(caseStudyJsonLd(study.project, description)) }} />
+      <CaseStudyArticle project={study.project} blocks={study.blocks} next={study.next} />
+    </>
+  )
 }

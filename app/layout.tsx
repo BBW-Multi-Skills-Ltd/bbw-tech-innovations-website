@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Fraunces, JetBrains_Mono, Outfit } from 'next/font/google'
 import { InlineScript } from '@/components/InlineScript'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site-url'
 import { themeScript } from '@/lib/theme-preference'
 import './globals.css'
@@ -23,16 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
 })
 
-const description = 'BBW Tech Innovations builds digital products, software, and technology solutions for businesses and entrepreneurs.'
 const shareDescription = 'We build websites, applications, SaaS products, and intelligent digital systems for businesses ready to grow.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'BBW Tech Innovations | Digital Products & Technology Solutions',
+    default: HOME_TITLE,
     template: '%s | BBW Tech Innovations',
   },
-  description,
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // Search Console's HTML tag, only when set (DNS or the HTML file are the other ways to verify).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
   // Canonical URLs are set per page (homepage, privacy, case studies), all on SITE_URL.
   // Small PNG fallbacks (rendered from bbw-icon.svg): the 806 KB bbwlogo.png here slowed every page's first load.
   icons: {

@@ -10,7 +10,8 @@ const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT
 const dev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  // Google Analytics (gtag.js) loads only after a visitor allows analytics cookies.
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
@@ -19,6 +20,7 @@ const csp = [
     "connect-src 'self'",
     supabase ? `${supabase.origin} wss://${supabase.host}` : "https://*.supabase.co wss://*.supabase.co",
     "https://api.cloudinary.com https://*.sentry.io",
+    "https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
     dev ? "ws:" : "",
   ].filter(Boolean).join(" "),
   "frame-src https://www.youtube-nocookie.com",

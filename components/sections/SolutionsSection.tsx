@@ -8,7 +8,7 @@ export default function SolutionsSection() {
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-14">
           <Eyebrow>What We Build</Eyebrow>
-          <SectionHeading className="max-w-[580px]">Technology that solves<br />real business problems.</SectionHeading>
+          <SectionHeading className="max-w-[580px]">Technology that solves{' '}<br />real business problems.</SectionHeading>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-px overflow-hidden rounded-lg border border-bbw-border bg-bbw-border">
           {/* Each box's content appears one after another in a quick wave as the grid

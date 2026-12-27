@@ -8,6 +8,7 @@ import { useDialogFocus } from '@/components/ui/useDialogFocus'
 import { optionLabel, type IntakeOptions } from '@/lib/bbwflow/options'
 import { budgetOptions, currencyFor, type Currency } from '@/lib/budgets'
 import { DEFAULT_COUNTRY } from '@/lib/data/countries'
+import { track } from '@/lib/analytics'
 import { toInternational } from '@/lib/phone'
 import { whatsappLink } from '@/lib/whatsapp'
 
@@ -120,7 +121,11 @@ export default function ContactForm({ open, onClose, options, contact }: Contact
     setIsSubmitting(true); setFormError(''); setOutage(false)
     try {
       const result = await startProject({ ...values, whatsapp, website: trap, idempotencyKey: submissionKey.current, pageUrl: window.location.href })
-      if (result.status === 'sent') setSent({ briefUrl: result.briefUrl, emailed: result.emailed, delayed: result.delayed })
+      if (result.status === 'sent') {
+        setSent({ briefUrl: result.briefUrl, emailed: result.emailed, delayed: result.delayed })
+        // A consultation request is a lead (GA4's recommended event; only sent when analytics is allowed).
+        track('generate_lead', { form: 'consultation' })
+      }
       else if (result.status === 'invalid') {
         setErrors(result.contactMissing ? { ...result.fieldErrors, email: CONTACT_MISSING, whatsapp: CONTACT_MISSING } : result.fieldErrors)
       } else if (result.status === 'limited') setFormError(LIMITED)

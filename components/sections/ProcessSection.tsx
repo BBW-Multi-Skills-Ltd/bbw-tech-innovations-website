@@ -89,7 +89,7 @@ export default function ProcessSection({ steps = PROCESS_STEPS }: { steps?: Proc
       <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start gap-16">
         <div className="process-intro sticky top-[100px]">
           <Eyebrow>How We Work</Eyebrow>
-          <SectionHeading className="max-w-[400px]">From idea to<br />shipped product.</SectionHeading>
+          <SectionHeading className="max-w-[400px]">From idea to{' '}<br />shipped product.</SectionHeading>
           <p className="mt-5 max-w-[360px] text-[15px] leading-[1.75] text-bbw-muted">A clear, repeatable process that keeps projects on track and clients informed at every stage.</p>
           {steps.length > 0 && <button type="button" className="process-expand-all" onClick={toggleAll} aria-expanded={allOpen}>
             {allOpen ? 'Show one step' : 'Expand to view all'}<span aria-hidden="true">{allOpen ? '−' : '+'}</span>

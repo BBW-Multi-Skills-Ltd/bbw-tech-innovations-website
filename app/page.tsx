@@ -19,23 +19,14 @@ import { SelectedWork } from '@/components/work/SelectedWork'
 import { getIntakeOptions } from '@/lib/bbwflow/intake'
 import { featuredProjects } from '@/lib/featured-projects'
 import { getSiteContent } from '@/lib/site-content'
-import { SITE_URL } from '@/lib/site-url'
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd, jsonLdHtml, shareMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { alternates: { canonical: '/' } }
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      name: 'BBW Tech Innovations',
-      url: SITE_URL,
-      logo: `${SITE_URL}/logos/bbwlogo.png`,
-      description: 'BBW Tech Innovations builds digital products, software, and technology solutions for businesses and entrepreneurs.',
-    },
-    { '@type': 'WebSite', name: 'BBW Tech Innovations', url: SITE_URL },
-  ],
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: '/' },
+  ...shareMeta('/', HOME_TITLE, HOME_DESCRIPTION),
 }
 
 export default async function HomePage() {
@@ -44,7 +35,7 @@ export default async function HomePage() {
 
   return (
     <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(homeJsonLd({ companyDetails, socialLinks })) }} />
       <main>
         <BrandHero whatsapp={whatsapp} />
         <IntroSlider>

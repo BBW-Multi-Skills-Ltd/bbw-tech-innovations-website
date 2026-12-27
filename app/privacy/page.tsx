@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { shareMeta } from '@/lib/seo'
 import { getSiteContent } from '@/lib/site-content'
+
+const description = 'How BBW Tech Innovations collects, uses and protects your information, and the cookies this website uses.'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Read the BBW Tech Innovations Privacy Policy.',
+  description,
   alternates: { canonical: '/privacy' },
-  openGraph: { url: '/privacy', title: 'Privacy Policy | BBW Tech Innovations', description: 'Read the BBW Tech Innovations Privacy Policy.' },
-  twitter: { title: 'Privacy Policy | BBW Tech Innovations', description: 'Read the BBW Tech Innovations Privacy Policy.' },
+  // Sends the homepage share image again: a page that sets openGraph would otherwise have none.
+  ...shareMeta('/privacy', 'Privacy Policy | BBW Tech Innovations', description),
 }
 
 export default async function PrivacyPolicyPage() {

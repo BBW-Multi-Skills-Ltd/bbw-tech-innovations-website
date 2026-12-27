@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import { ScrollSync } from '@/components/ScrollSync'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import CookieConsent from '@/components/privacy/CookieConsentBanner'
+import { GoogleAnalytics } from '@/components/privacy/GoogleAnalytics'
 import type { ContactDetails } from '@/components/contact/ContactForm'
 import type { IntakeOptions } from '@/lib/bbwflow/options'
 import useTheme from '@/lib/hooks/useTheme'
@@ -28,6 +29,7 @@ export default function HomeShell({ intakeOptions, contact, children }: { intake
         {children}
         {contactOpen && <Suspense fallback={null}><ContactForm open={contactOpen} options={intakeOptions} contact={contact} onClose={() => setContactOpen(false)} /></Suspense>}
         <CookieConsent />
+        <GoogleAnalytics />
       </div>
       </SmoothScroll>
     </SiteActionsContext.Provider>

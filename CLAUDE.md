@@ -148,5 +148,12 @@ Keep BBW's brand exactly: colours (`--bbw-*` tokens, accent `#2979FF`), fonts (F
 - **Push for new enquiries**: table `push_subscriptions` (own rows, CMS editors). Admin → Enquiries → "Notifications on this device" (`EnquiryNotifications.tsx`: turn on/off per device, Send a test). VAPID keys: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (browser, Vercel env) and the private key, which lives only in `.env.local` and the Supabase function secrets (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`). `supabase/functions/_shared/push.ts` (npm:web-push 3.6.7) is called by `submit-enquiry` after saving (never fails the enquiry) and by `push-test` (verify_jwt). iPhone/iPad: only in the installed app (Add to Home Screen). Enquiries sent to BBWFlow (when it's configured) don't go through submit-enquiry, so they don't push.
 - Admin opens a tab from `/admin?tab=<id>`.
 
+### SEO and Google Analytics (Dec 2026)
+
+- `lib/seo.ts`: homepage title (`HOME_TITLE`, absolute) and description (`HOME_DESCRIPTION`), `shareMeta()` (full Open Graph + X card for pages without their own share image: a page that sets openGraph drops the root image unless it sends it again), and the JSON-LD: homepage Organization (Ibadan address from Company details, contact point from the WhatsApp number and email, social profiles, parent BBW Multi-Skills Ltd and its founder, services as an OfferCatalog from `SERVICES`) + WebSite; case studies Article + BreadcrumbList. Case study titles: "<name> · Case study".
+- `/llms.txt` (`app/llms.txt/route.ts`): plain summary for AI tools from the content (tag `content`), placeholders left out.
+- Headings with a `<br />` need `{' '}` before it, or Google and screen readers read the words joined ("businessstuck").
+- **Google Analytics 4**: `components/privacy/GoogleAnalytics.tsx` (in HomeShell) loads gtag only when the cookie banner's **Analytics** choice is on, never in a frame; turning it off clears the _ga cookies and reloads. Off until `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set (`lib/analytics.ts`: `GA_ID`, `track()`); a sent consultation request sends `generate_lead`. CSP allows googletagmanager.com and *.google-analytics.com / *.analytics.google.com. `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` adds Search Console's HTML tag.
+
 ### Other
 

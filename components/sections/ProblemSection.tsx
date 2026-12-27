@@ -7,7 +7,7 @@ export default function ProblemSection() {
       <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-center gap-[clamp(48px,8vw,100px)]">
         <div>
           <Eyebrow>The Problem</Eyebrow>
-          <SectionHeading className="max-w-[440px]">Is your business<br />stuck like this?</SectionHeading>
+          <SectionHeading className="max-w-[440px]">Is your business{' '}<br />stuck like this?</SectionHeading>
           <p className="mt-5 max-w-[380px] text-[15px] leading-[1.75] text-bbw-muted">Most businesses across Nigeria and Africa are growing — but running on WhatsApp, paper, and spreadsheets. Their systems haven&apos;t kept up.</p>
           <p className="mt-3 max-w-[380px] text-[15px] leading-[1.75] text-bbw-muted">Technology should solve that. That&apos;s what we build.</p>
         </div>
