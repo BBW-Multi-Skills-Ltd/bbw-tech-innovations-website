@@ -1,0 +1,1935 @@
+{
+ "projects": [
+  {
+   "id": "fifi-installations",
+   "kind": "app",
+   "name": "Fifi Installations",
+   "tagline": "Beauty, booked with ease.",
+   "short_description": "A mobile beauty artist’s prices, portfolio and booking in one place. Clients book on WhatsApp.",
+   "about": "Fifi is a mobile nail, lash and pedicure artist in Ibadan. She works at her clients’ homes, so there is no shop to walk into and no front desk to explain prices. The site had to answer “what does it cost?” and “can she do this look?” before the chat starts. It also had to stay easy for one busy person to keep up to date.\n\nWe built a website that shows her services with real prices, her past work and her opening hours. Clients pick a service, watch the total update and send a ready-written booking message on WhatsApp. There is no client account to create and nothing to pay in advance. Fifi runs it all from her own admin.",
+   "category": "Beauty services",
+   "status": "live",
+   "platform": null,
+   "android_availability": "not-supported",
+   "ios_availability": "not-supported",
+   "site_url": "https://fifi-installations.pages.dev",
+   "accent_color": "#ff299b",
+   "mock_bg": "#0A0F1E",
+   "screens": [
+    {
+     "label": "Homepage",
+     "colorA": "#2979FF",
+     "colorB": "#1E3A8A",
+     "colorC": "#1D4ED8"
+    },
+    {
+     "label": "Services",
+     "colorA": "#1D4ED8",
+     "colorB": "#1E40AF",
+     "colorC": "#2563EB"
+    },
+    {
+     "label": "Admin Panel",
+     "colorA": "#2563EB",
+     "colorB": "#1D4ED8",
+     "colorC": "#2979FF"
+    }
+   ],
+   "roles": [
+    {
+     "desc": "Booking journey, Design, Light and dark themes",
+     "icon": "◉",
+     "title": "Product & design"
+    },
+    {
+     "desc": "Price calculator, Portfolio, Private admin",
+     "icon": "⊞",
+     "title": "Website & admin"
+    },
+    {
+     "desc": "Hosting, Search setup, Automated tests",
+     "icon": "⊟",
+     "title": "Release"
+    }
+   ],
+   "features": [
+    {
+     "desc": "The total updates as clients choose a service, length and extras.",
+     "name": "Live prices"
+    },
+    {
+     "desc": "The booking message is written for the client, ready to send.",
+     "name": "WhatsApp booking"
+    },
+    {
+     "desc": "Any portfolio photo can start a WhatsApp chat.",
+     "name": "Ask for this look"
+    },
+    {
+     "desc": "Prices, photos, hours and contact details, changed without a developer.",
+     "name": "Own admin"
+    }
+   ],
+   "tech": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Three.js",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Cloudinary",
+    "Cloudflare Pages",
+    "Render"
+   ],
+   "is_own": false,
+   "year": "2026",
+   "badge": "website",
+   "demo_video_url": "https://res.cloudinary.com/dztpii34r/video/upload/v1789516244/bbw-tech/demos/xtqco03labszl2sn0mdx.mp4",
+   "is_published": true,
+   "sort_order": 0,
+   "created_at": "2026-09-04T12:58:08.909296+00:00",
+   "updated_at": "2026-12-27T13:37:58.50183+00:00",
+   "qr_url": null,
+   "card_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4y3u6j-fifi-installations-cover-desktop.jpg",
+   "is_featured": true,
+   "project_type": "web_pwa",
+   "web_role": "product",
+   "logo_url": null,
+   "app_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-cover-phone.jpg",
+   "journey_start": "desktop"
+  },
+  {
+   "id": "zinzool-app",
+   "kind": "app",
+   "name": "ZinZool",
+   "tagline": "Watch YouTube together in perfect sync.",
+   "short_description": "Watch YouTube together in perfect sync, with chat, reactions and voice. Friends join with just a link.",
+   "about": "ZinZool turns any YouTube video into a shared watch night. The host signs in with Google, picks a video and sends an invite link. Friends open it on any phone, tablet or laptop, type a name and land in the room, already in sync. It runs in the browser and installs to the home screen, with no app store and no extension.",
+   "category": "Social · Web App",
+   "status": "beta",
+   "platform": null,
+   "android_availability": "not-supported",
+   "ios_availability": "not-supported",
+   "site_url": "https://zinzool.pages.dev",
+   "accent_color": "#EC4899",
+   "mock_bg": "#2D0A1E",
+   "screens": [
+    {
+     "label": "Watch Room",
+     "colorA": "#EC4899",
+     "colorB": "#9D174D",
+     "colorC": "#DB2777"
+    },
+    {
+     "label": "Browse Rooms",
+     "colorA": "#DB2777",
+     "colorB": "#831843",
+     "colorC": "#BE185D"
+    },
+    {
+     "label": "Profile",
+     "colorA": "#BE185D",
+     "colorB": "#6D1035",
+     "colorC": "#EC4899"
+    }
+   ],
+   "roles": [
+    {
+     "desc": "Product, User flows, Phone tablet and laptop layouts",
+     "icon": "◉",
+     "title": "Product & design"
+    },
+    {
+     "desc": "Web app, Watch room, Chat and voice",
+     "icon": "⊞",
+     "title": "App"
+    },
+    {
+     "desc": "Sync engine, Room server, Data",
+     "icon": "⊟",
+     "title": "Real-time engine"
+    },
+    {
+     "desc": "Testing, Hosting, In-app support",
+     "icon": "◈",
+     "title": "Release & support"
+    }
+   ],
+   "features": [
+    {
+     "desc": "Every device plays the same moment, and catches up on its own.",
+     "name": "Watch in sync"
+    },
+    {
+     "desc": "Friends open a link and type a name. No account and no app store.",
+     "name": "Join with just a name"
+    },
+    {
+     "desc": "Talk, type, send GIFs and react without leaving the video.",
+     "name": "Chat, reactions and voice"
+    },
+    {
+     "desc": "Queue videos, take suggestions from guests, and replay when a video ends.",
+     "name": "Up next and replay"
+    }
+   ],
+   "tech": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Socket.io",
+    "MongoDB",
+    "LiveKit",
+    "Cloudflare Pages"
+   ],
+   "is_own": true,
+   "year": "2026",
+   "badge": null,
+   "demo_video_url": null,
+   "is_published": true,
+   "sort_order": 1,
+   "created_at": "2026-09-04T12:58:08.87431+00:00",
+   "updated_at": "2026-12-27T13:37:58.50183+00:00",
+   "qr_url": null,
+   "card_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxwgs6p1-cover-desktop.jpg",
+   "is_featured": false,
+   "project_type": "web_pwa",
+   "web_role": "product",
+   "logo_url": null,
+   "app_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxwgrqby-cover-phone.jpg",
+   "journey_start": "desktop"
+  },
+  {
+   "id": "enzito",
+   "kind": "app",
+   "name": "Enzito",
+   "tagline": "Every login, calmly in place.",
+   "short_description": "One private vault for your logins, 2FA codes, notes, documents and subscriptions, ready for your next phone.",
+   "about": "Enzito is a personal vault for Android, built for the moment you change or lose your phone. It keeps your logins, two-factor (2FA) codes, secure notes and important documents in one place, organised by the apps and websites you use.\n\nPrivacy is built in. Your master password never leaves your device, and names, passwords, notes, codes and files are encrypted on your phone before anything is uploaded, so the server only ever stores data it can't read. A recovery key gives you a way back if you forget your master password, and you can unlock with your fingerprint or face on supported phones.\n\nThe Restore Checklist walks you through getting back into every account on a new phone, one app at a time. 2FA codes are generated on the device and stay hidden until you choose to show them. Documents open only inside the app, and the decrypted copy is deleted when you close the viewer.\n\nEnzito is designed and built by BBW Tech Innovation and is available now on Google Play. A web vault is coming soon.",
+   "category": "Security & Privacy",
+   "status": "live",
+   "platform": "Android · iOS Coming Soon",
+   "android_availability": "available",
+   "ios_availability": "coming-soon",
+   "site_url": "https://enzito.app",
+   "accent_color": "#5144d5",
+   "mock_bg": "#0A0F1E",
+   "screens": [
+    {
+     "label": "Main",
+     "colorA": "#2979FF",
+     "colorB": "#1E3A8A",
+     "colorC": "#1D4ED8"
+    },
+    {
+     "label": "Detail",
+     "colorA": "#1D4ED8",
+     "colorB": "#1E40AF",
+     "colorC": "#2563EB"
+    }
+   ],
+   "roles": [
+    {
+     "desc": "UI/UX Design, Wireframes, Prototype",
+     "icon": "◉",
+     "title": "Product Designer"
+    },
+    {
+     "desc": "React / React Native, UI Implementation",
+     "icon": "⊞",
+     "title": "Frontend Engineer"
+    },
+    {
+     "desc": "API, Database, Authentication",
+     "icon": "⊟",
+     "title": "Backend Engineer"
+    }
+   ],
+   "features": [
+    {
+     "desc": "Logins, notes, 2FA codes, documents and subscriptions, encrypted on the phone.",
+     "name": "One private vault"
+    },
+    {
+     "desc": "Shows every app you had and lets you tick each one off on a new phone.",
+     "name": "Restore checklist"
+    },
+    {
+     "desc": "Scan or pick a file. It is encrypted on the phone before upload.",
+     "name": "Encrypted documents"
+    },
+    {
+     "desc": "Made on the phone with no connection needed, and hidden until tapped.",
+     "name": "2FA codes"
+    },
+    {
+     "desc": "Totals and renewal dates, with reminders before each one.",
+     "name": "Subscriptions"
+    }
+   ],
+   "tech": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "Supabase",
+    "PostgreSQL",
+    "Edge Functions"
+   ],
+   "is_own": true,
+   "year": "2026",
+   "badge": null,
+   "demo_video_url": null,
+   "is_published": true,
+   "sort_order": 1,
+   "created_at": "2026-11-29T20:49:37.11892+00:00",
+   "updated_at": "2026-12-27T10:10:54.034623+00:00",
+   "qr_url": "https://play.google.com/store/apps/details?id=com.enzito",
+   "card_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-cover-desktop.jpg",
+   "is_featured": false,
+   "project_type": "web_mobile",
+   "web_role": "marketing",
+   "logo_url": "https://res.cloudinary.com/dztpii34r/image/upload/v1795984943/bbw-tech/card-images/r3dnbfr5bolaeaqeqef3.png",
+   "app_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-cover-phone.jpg",
+   "journey_start": null
+  },
+  {
+   "id": "prezpa",
+   "kind": "app",
+   "name": "Prezpa",
+   "tagline": "Your business, one tap away.",
+   "short_description": "Your business profile, prices and work, shared by QR. Clients book on WhatsApp.",
+   "about": "Small Nigerian businesses and service providers, such as nail technicians, lash technicians, photographers, cinematographers and installers, sell mostly through WhatsApp and Instagram. Their prices, past work and contact details end up scattered across chats, statuses and DMs. Clients ask “how much?” again and again, and there’s no single, professional link or QR code to share.\n\nPrezpa gives small businesses one professional home: who they are, what they offer, what it costs and what their work looks like. They share it as a QR code, a link (prezpa.app/u/username) or an NFC card. Their clients open it in any browser and tap one button to book on WhatsApp.",
+   "category": "Business profiles · Mobile App",
+   "status": "live",
+   "platform": "Android · iOS Coming Soon",
+   "android_availability": "available",
+   "ios_availability": "coming-soon",
+   "site_url": "https://prezpa.app",
+   "accent_color": "#043922",
+   "mock_bg": "#021B2E",
+   "screens": [
+    {
+     "label": "My Decks",
+     "colorA": "#0EA5E9",
+     "colorB": "#0369A1",
+     "colorC": "#0284C7"
+    },
+    {
+     "label": "Slide Editor",
+     "colorA": "#0284C7",
+     "colorB": "#075985",
+     "colorC": "#0EA5E9"
+    },
+    {
+     "label": "Present Mode",
+     "colorA": "#0369A1",
+     "colorB": "#0C4A6E",
+     "colorC": "#0284C7"
+    }
+   ],
+   "roles": [
+    {
+     "desc": "Product, User flows, Visual system",
+     "icon": "◉",
+     "title": "Product & design"
+    },
+    {
+     "desc": "Android app, Web app, QR and NFC sharing",
+     "icon": "⊞",
+     "title": "App & web"
+    },
+    {
+     "desc": "Database, Access rules, Private files",
+     "icon": "⊟",
+     "title": "Data & security"
+    },
+    {
+     "desc": "Google Play releases, Error monitoring, In-app support",
+     "icon": "◈",
+     "title": "Release & support"
+    }
+   ],
+   "features": [
+    {
+     "desc": "Name, services, ₦ prices, portfolio photos and an “Open for bookings” switch.",
+     "name": "Business profile"
+    },
+    {
+     "desc": "One QR code, link or NFC card shares the whole business.",
+     "name": "QR, link and NFC sharing"
+    },
+    {
+     "desc": "Clients open the profile in any browser and book with one tap.",
+     "name": "WhatsApp booking"
+    },
+    {
+     "desc": "Profile views, QR scans and WhatsApp taps.",
+     "name": "Activity"
+    },
+    {
+     "desc": "A live support chat with push notifications.",
+     "name": "In-app support"
+    }
+   ],
+   "tech": [
+    "Expo & React Native",
+    "Supabase",
+    "Cloudflare",
+    "Vite & React",
+    "Firebase Cloud Messaging",
+    "Sentry"
+   ],
+   "is_own": true,
+   "year": "2026",
+   "badge": null,
+   "demo_video_url": null,
+   "is_published": true,
+   "sort_order": 4,
+   "created_at": "2026-09-04T12:58:08.87009+00:00",
+   "updated_at": "2026-12-27T10:10:54.034623+00:00",
+   "qr_url": "https://play.google.com/store/apps/details?id=com.bbwmultiskills.prezpa&pcampaignid=web_share",
+   "card_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrka27-cover-desktop.jpg",
+   "is_featured": false,
+   "project_type": "web_mobile",
+   "web_role": "marketing",
+   "logo_url": "https://res.cloudinary.com/dztpii34r/image/upload/v1795984506/bbw-tech/card-images/b1xgabu3efkdhdectd8y.png",
+   "app_image_url": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrkk3z-cover-phone.jpg",
+   "journey_start": null
+  }
+ ],
+ "reviews": [
+  {
+   "project_id": "fifi-installations",
+   "quote": "BBW Tech Innovation did an amazing job bringing my business website to life. I wanted something that looked professional but was also simple for my customers to use, especially when it comes to viewing my services and booking through WhatsApp. They understood what I wanted, paid attention to the little details, and made the whole process easy for me. I’m really happy with how the website represents my brand and gives my customers a better way to connect with my business.\n\n— Faith\nFifi Installations",
+   "client_name": "Miss Faith Adjerese",
+   "client_role": "Owner",
+   "source": "email"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "0246aa75-b915-4134-a6b3-d66abfb98ff3",
+   "project_id": "enzito",
+   "block_type": "cover",
+   "section_label": null,
+   "data": {
+    "facts": [
+     {
+      "label": "Status",
+      "value": "Live on Google Play"
+     },
+     {
+      "label": "Timeline",
+      "value": "October to December 2026"
+     },
+     {
+      "label": "Platforms",
+      "value": "Android"
+     },
+     {
+      "label": "What we did",
+      "value": "Product, design, security, engineering and release"
+     }
+    ],
+    "label": "Our product",
+    "links": [
+     {
+      "url": "https://play.google.com/store/apps/details?id=com.enzito",
+      "label": "Get it on Google Play"
+     },
+     {
+      "url": "https://enzito.app",
+      "label": "Visit the site"
+     }
+    ],
+    "qrUrl": "https://play.google.com/store/apps/details?id=com.enzito",
+    "summary": "One private vault for your logins, 2FA codes, notes, documents and subscriptions.",
+    "mediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-cover-phone.jpg",
+    "mockupFrame": "auto",
+    "summaryAccent": "Ready for your next phone.",
+    "desktopMediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-cover-desktop.jpg"
+   }
+  },
+  {
+   "id": "b14d6f6a-4a45-4e6b-9b13-ab0a2b9efa94",
+   "project_id": "enzito",
+   "block_type": "text",
+   "section_label": "The brief",
+   "data": {
+    "body": "People use dozens of apps but keep no list of them. After a loss, theft or upgrade, they rebuild from memory and quietly lose accounts along the way. Password managers keep the credentials, but they do not tell you what you had or help you put it back.",
+    "heading": "The brief"
+   }
+  },
+  {
+   "id": "e56d7d62-9607-4a44-bdd6-b16e1c9ea6db",
+   "project_id": "enzito",
+   "block_type": "list",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Want one tidy record of every app and website they use.",
+      "title": "Organised people"
+     },
+     {
+      "text": "Need to get back to where they were without guessing.",
+      "title": "Anyone changing phones"
+     },
+     {
+      "text": "Set up a phone from scratch more often than they would like.",
+      "title": "People where phone loss is common"
+     }
+    ],
+    "heading": "Who it’s for"
+   }
+  },
+  {
+   "id": "03c2626f-ed0b-4f12-a275-77b280d2f43d",
+   "project_id": "enzito",
+   "block_type": "text",
+   "section_label": "What we built",
+   "data": {
+    "body": "Enzito is a personal vault for Android. It holds app and website logins, secure notes, 2FA codes, documents and subscriptions. Everything sensitive is encrypted on the phone before it is sent, so our server cannot read even the name of an entry. When you change phones, a restore checklist shows every app you had and lets you tick each one off.",
+    "heading": "What we built"
+   }
+  },
+  {
+   "id": "7881cb36-0627-47d8-a873-b969cb823850",
+   "project_id": "enzito",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "An app or website goes into the vault in one short form. Only the name and one sign-in detail are required.",
+    "steps": [
+     {
+      "text": "Choose app or website, or pick from the apps already on the phone.",
+      "caption": "Start a new login",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-01-step-01-phone.webp"
+     },
+     {
+      "text": "Username, email, password, PIN and a 2FA code all live together.",
+      "caption": "Add the details",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-01-step-02-phone.webp"
+     },
+     {
+      "text": "Search it, or filter by apps and websites.",
+      "caption": "See it in the vault",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-01-step-03-phone.webp"
+     },
+     {
+      "text": "The password stays hidden until you ask for it.",
+      "caption": "Open it when needed",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-01-step-04-phone.webp"
+     }
+    ],
+    "title": "Every login goes into one private vault.",
+    "number": "1",
+    "heading": "",
+    "business": "One tidy record of every app and website, instead of a memory test after a lost phone."
+   }
+  },
+  {
+   "id": "bd1b403e-093a-4dc9-8610-3ddfd39ef787",
+   "project_id": "enzito",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "After signing in on a new phone, the checklist turns “what did I have?” into a list to work through.",
+    "steps": [
+     {
+      "text": "The home screen shows how many apps are back.",
+      "caption": "See your progress",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-02-step-01-phone.webp"
+     },
+     {
+      "text": "Each row opens the app or website. Checking which apps are installed is optional and stays on the phone.",
+      "caption": "Work down the list",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-02-step-02-phone.webp"
+     },
+     {
+      "text": "The progress updates straight away.",
+      "caption": "Tick it off",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-02-step-03-phone.webp"
+     }
+    ],
+    "title": "A new phone is set up from a checklist, not from memory.",
+    "number": "2",
+    "heading": "",
+    "business": "People can see what is back and what is still missing."
+   }
+  },
+  {
+   "id": "808c6e9f-4761-43ba-a28c-497287ce4ba9",
+   "project_id": "enzito",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Files are encrypted on the phone, then uploaded. The app’s own viewer blocks screenshots.",
+    "steps": [
+     {
+      "text": "Scan with the camera, or pick a file or photo.",
+      "caption": "Choose how to add it",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-03-step-01-phone.webp"
+     },
+     {
+      "text": "Every document in one list, with the space used.",
+      "caption": "Find it later",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-03-step-02-phone.webp"
+     }
+    ],
+    "title": "Important documents are safe and easy to find.",
+    "number": "3",
+    "heading": "",
+    "business": "Files are locked on the phone before upload, so only the owner can open them."
+   }
+  },
+  {
+   "id": "3ca4408e-ea81-4a22-8000-ef33cd792cfb",
+   "project_id": "enzito",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Notes, codes and subscriptions share the same vault, the same search and the same protection.",
+    "steps": [
+     {
+      "text": "Free text, or info cards for things like Wi-Fi details.",
+      "caption": "Keep secure notes",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-04-step-01-phone.webp"
+     },
+     {
+      "text": "Made on the phone, with no connection needed, and hidden until tapped.",
+      "caption": "Get 2FA codes",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-04-step-02-phone.webp"
+     },
+     {
+      "text": "Totals and renewal dates, with reminders before each one.",
+      "caption": "Track subscriptions",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-04-step-03-phone.webp"
+     },
+     {
+      "text": "One search across the whole vault, done on the phone.",
+      "caption": "Search it all",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my51p2qf-enzito-feature-04-step-04-phone.webp"
+     }
+    ],
+    "title": "Notes, codes and subscriptions live in the same place.",
+    "number": "4",
+    "heading": "",
+    "business": "One app, one search and one lock for everything a phone holds."
+   }
+  },
+  {
+   "id": "6ffeac89-0471-459d-bebf-d5657360ad20",
+   "project_id": "enzito",
+   "block_type": "groups",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "Fingerprint or strong face unlock",
+       "Automatic locking after a time you choose",
+       "Encrypted backup and restore",
+       "A recovery key, saved as a PDF",
+       "Light and dark themes",
+       "List or grid view on every dashboard",
+       "Clipboard cleared shortly after copying a secret",
+       "Support chat inside the app",
+       "Account deletion that removes the sign-in and all data"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Also in the app"
+   }
+  },
+  {
+   "id": "6c5c7550-2601-41cd-8e87-4210a8addfcd",
+   "project_id": "enzito",
+   "block_type": "list",
+   "section_label": "The result",
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Public since November 2026, with version 1.2 released in December.",
+      "title": "Live on Google Play"
+     },
+     {
+      "text": "Our server cannot read anything saved in the vault, including the names of entries.",
+      "title": "Private by design"
+     },
+     {
+      "text": "In tests on a Galaxy S10, a 10 MB file encrypted in about 75 milliseconds.",
+      "title": "Fast on a real phone"
+     }
+    ],
+    "heading": "The result"
+   }
+  },
+  {
+   "id": "5cd5df93-9185-4306-8b82-bcec0069dba6",
+   "project_id": "enzito",
+   "block_type": "groups",
+   "section_label": "Team",
+   "data": {
+    "intro": "",
+    "groups": [
+     {
+      "items": [
+       "Product, security and design plans written before any screens",
+       "The restore checklist at the centre of the product",
+       "One layout to learn across the whole app"
+      ],
+      "title": "Product & design"
+     },
+     {
+      "items": [
+       "Content encrypted on the phone before upload",
+       "Recovery key, and fingerprint or face unlock",
+       "Screenshots blocked while a secret is showing"
+      ],
+      "title": "Security"
+     },
+     {
+      "items": [
+       "The Android app",
+       "The database, access rules and server functions",
+       "Automated tests for the app, database and server"
+      ],
+      "title": "Engineering"
+     },
+     {
+      "items": [
+       "Published on Google Play and at enzito.app",
+       "Separate test and live systems",
+       "Support chat inside the app"
+      ],
+      "title": "Release & support"
+     }
+    ],
+    "heading": "The team"
+   }
+  },
+  {
+   "id": "bd6aba6d-1e47-41a0-be09-fd0fd5a4974e",
+   "project_id": "enzito",
+   "block_type": "groups",
+   "section_label": "Built with",
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "React Native & Expo",
+       "Kotlin",
+       "Supabase",
+       "ML Kit document scanner",
+       "Resend",
+       "Sentry"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Built with"
+   }
+  },
+  {
+   "id": "aa5d41aa-26f9-4d85-92c9-abdb6d7a94b1",
+   "project_id": "fifi-installations",
+   "block_type": "cover",
+   "section_label": null,
+   "data": {
+    "facts": [
+     {
+      "label": "Status",
+      "value": "Live"
+     },
+     {
+      "label": "Timeline",
+      "value": "January to December 2026"
+     },
+     {
+      "label": "Platforms",
+      "value": "Website, installable as an app on phones"
+     },
+     {
+      "label": "What we did",
+      "value": "Product, design, engineering and release"
+     }
+    ],
+    "label": "Client work",
+    "links": [
+     {
+      "url": "https://fifi-installations.pages.dev",
+      "label": "Visit the site"
+     }
+    ],
+    "summary": "A price list, portfolio and booking site for a mobile nail, lash and pedicure artist in Ibadan.",
+    "mediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-cover-phone.jpg",
+    "mockupFrame": "auto",
+    "summaryAccent": "Clients book on WhatsApp.",
+    "desktopMediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4y3u6j-fifi-installations-cover-desktop.jpg"
+   }
+  },
+  {
+   "id": "24ffcef6-2f6b-40b0-a74b-128bfbf160cf",
+   "project_id": "fifi-installations",
+   "block_type": "text",
+   "section_label": "The brief",
+   "data": {
+    "body": "Fifi is a mobile nail, lash and pedicure artist in Ibadan. She works at her clients’ homes, so there is no shop to walk into and no front desk to explain prices. The site had to answer “what does it cost?” and “can she do this look?” before the chat starts. It also had to stay easy for one busy person to keep up to date.",
+    "heading": "The brief"
+   }
+  },
+  {
+   "id": "3d7800a6-c30f-41af-bdbe-ecb26e43333b",
+   "project_id": "fifi-installations",
+   "block_type": "list",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Want to see real work and real prices before they message.",
+      "title": "New clients"
+     },
+     {
+      "text": "Know what they want and need a quick way to ask for a slot.",
+      "title": "Returning clients"
+     },
+     {
+      "text": "Want advice, and can tap \"Help me choose\".",
+      "title": "Undecided clients"
+     },
+     {
+      "text": "Needs to change a price or add a photo without calling a developer.",
+      "title": "Fifi"
+     }
+    ],
+    "heading": "Who it’s for"
+   }
+  },
+  {
+   "id": "5ae340cd-fb18-446f-a6f7-d50a5f88431b",
+   "project_id": "fifi-installations",
+   "block_type": "text",
+   "section_label": "What we built",
+   "data": {
+    "body": "We built a website that shows her services with real prices, her past work and her opening hours. Clients pick a service, watch the total update and send a ready-written booking message on WhatsApp. There is no client account to create and nothing to pay in advance. Fifi runs it all from her own admin.",
+    "heading": "What we built"
+   }
+  },
+  {
+   "id": "f21e8852-866b-4c3b-bacb-d1005c6667bf",
+   "project_id": "fifi-installations",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Clients build their appointment and see the total change with each choice. The booking button writes the WhatsApp message for them, with the service, options and total already in it.",
+    "steps": [
+     {
+      "text": "Nails, lashes and pedicure, each with a starting price.",
+      "caption": "Open the menu",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-01-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4y3u6j-fifi-installations-feature-01-step-01-desktop.webp"
+     },
+     {
+      "text": "The photo, duration and price update beside it.",
+      "caption": "Pick a service",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-01-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-01-step-02-desktop.webp"
+     },
+     {
+      "text": "The total changes straight away.",
+      "caption": "Choose a length",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-01-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-01-step-03-desktop.webp"
+     },
+     {
+      "text": "A pedicure with gel comes to ₦10,000, and the message is ready to send.",
+      "caption": "Add extras and book on WhatsApp",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-01-step-04-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-01-step-04-desktop.webp"
+     }
+    ],
+    "title": "Clients see the full price before they message.",
+    "number": "1",
+    "heading": "",
+    "business": "The total sits beside the choices, so nobody has to ask “how much?” first."
+   }
+  },
+  {
+   "id": "84a9499a-1e95-4ea6-8278-1711bb85d22d",
+   "project_id": "fifi-installations",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "The portfolio shows Fifi's own client work. Any photo can become a WhatsApp message, so a client can point at a look instead of describing it.",
+    "steps": [
+     {
+      "text": "All photos in one gallery.",
+      "caption": "Browse the work",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-02-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-02-step-01-desktop.webp"
+     },
+     {
+      "text": "Nails, lashes, pedicure, or before and after.",
+      "caption": "Filter by type",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-02-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-02-step-02-desktop.webp"
+     },
+     {
+      "text": "Full screen, with swipe and arrow keys to move on.",
+      "caption": "Open a photo",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-02-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-02-step-03-desktop.webp"
+     },
+     {
+      "text": "The message includes a link to that exact photo.",
+      "caption": "Tap \"Ask for this look\"",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-02-step-04-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-02-step-04-desktop.webp"
+     }
+    ],
+    "title": "Any photo can start a booking chat.",
+    "number": "2",
+    "heading": "",
+    "business": "Clients point at the exact look they want instead of trying to describe it."
+   }
+  },
+  {
+   "id": "d5707beb-4391-4fa5-8383-6728404e8d5d",
+   "project_id": "fifi-installations",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Fifi updates the site from a private admin. Changes are read from the same database the public site uses, so there is no redeploy.",
+    "steps": [
+     {
+      "text": "A private page that only Fifi uses.",
+      "caption": "Sign in",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-03-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4y3u6j-fifi-installations-feature-03-step-01-desktop.webp"
+     },
+     {
+      "text": "Services, photos and contact details at a glance.",
+      "caption": "See the overview",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-03-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-03-step-02-desktop.webp"
+     },
+     {
+      "text": "Edit prices, durations and extras, hide an option or mark a service unavailable.",
+      "caption": "Change a price",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-03-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4y3u6j-fifi-installations-feature-03-step-03-desktop.webp"
+     },
+     {
+      "text": "Upload up to 20 at a time into a category.",
+      "caption": "Add new photos",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-03-step-04-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-03-step-04-desktop.webp"
+     },
+     {
+      "text": "The public site and its WhatsApp links follow.",
+      "caption": "Update contact details and hours",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4yxd1q-fifi-installations-feature-03-step-05-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/my4xs2vz-fifi-installations-feature-03-step-05-desktop.webp"
+     }
+    ],
+    "title": "Fifi updates her own site.",
+    "number": "3",
+    "heading": "",
+    "business": "Prices, photos, hours and contact details change without calling a developer."
+   }
+  },
+  {
+   "id": "9c2edb16-0390-419a-8642-d2caa41c17f7",
+   "project_id": "fifi-installations",
+   "block_type": "groups",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "“Help me choose” messages for undecided clients",
+       "Light and dark themes",
+       "A booking bar within thumb reach on phones",
+       "A 3D version of the logo on the homepage",
+       "Installable to the home screen",
+       "Sign-in changes confirmed by a six-digit code"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Also on the site"
+   }
+  },
+  {
+   "id": "071a0735-8976-483d-9888-540b7a6f5818",
+   "project_id": "fifi-installations",
+   "block_type": "list",
+   "section_label": "The result",
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Public at fifi-installations.pages.dev, with 8 services and 36 portfolio photos as of December 2026.",
+      "title": "Live site"
+     },
+     {
+      "text": "Prices, photos, hours and contact details can be changed without touching code.",
+      "title": "Self-managed content"
+     }
+    ],
+    "heading": "The result"
+   }
+  },
+  {
+   "id": "bc2b2a74-0bff-4684-85ad-56a7a0680aee",
+   "project_id": "fifi-installations",
+   "block_type": "groups",
+   "section_label": "Team",
+   "data": {
+    "intro": "",
+    "groups": [
+     {
+      "items": [
+       "A booking journey that ends on WhatsApp",
+       "Large photos that let the work lead",
+       "Light and dark themes"
+      ],
+      "title": "Product & design"
+     },
+     {
+      "items": [
+       "Live price calculator and portfolio viewer",
+       "WhatsApp message builder",
+       "A private admin for prices, photos and contact details"
+      ],
+      "title": "Website & admin"
+     },
+     {
+      "items": [
+       "Hosting for the site and its server",
+       "Search setup, sitemap and analytics",
+       "Automated tests on desktop and phone sizes"
+      ],
+      "title": "Release"
+     }
+    ],
+    "heading": "The team"
+   }
+  },
+  {
+   "id": "5f008538-3ec8-42b0-8f7b-03d509e8ca2a",
+   "project_id": "fifi-installations",
+   "block_type": "groups",
+   "section_label": "Built with",
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "React & TypeScript",
+       "Tailwind CSS",
+       "Three.js",
+       "Node.js & Express",
+       "MongoDB",
+       "Cloudinary",
+       "Cloudflare Pages",
+       "Render"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Built with"
+   }
+  },
+  {
+   "id": "fa7e2d8a-8ba4-4a3d-8a1e-582c0bcf9991",
+   "project_id": "fifi-installations",
+   "block_type": "review",
+   "section_label": "Review",
+   "data": {
+    "quote": "BBW Tech Innovation did an amazing job bringing my business website to life. I wanted something that looked professional but was also simple for my customers to use, especially when it comes to viewing my services and booking through WhatsApp. They understood what I wanted, paid attention to the little details, and made the whole process easy for me. I’m really happy with how the website represents my brand and gives my customers a better way to connect with my business.\n\n— Faith\nFifi Installations",
+    "heading": "Client review",
+    "clientName": "Miss Faith Adjerese",
+    "clientRole": "Owner"
+   }
+  },
+  {
+   "id": "4c28bbdd-f1ca-44a7-ac0a-a84c378fedee",
+   "project_id": "prezpa",
+   "block_type": "cover",
+   "section_label": null,
+   "data": {
+    "facts": [
+     {
+      "label": "Status",
+      "value": "Live"
+     },
+     {
+      "label": "Timeline",
+      "value": "Development started 9 September 2026. Live on Google Play in October 2026, about six weeks to launch. Ongoing updates since."
+     },
+     {
+      "label": "Platforms",
+      "value": "Android app on Google Play, the same app on the web, a marketing website, and an internal admin portal"
+     },
+     {
+      "label": "What we did",
+      "value": "Product, design, engineering, release and support"
+     }
+    ],
+    "label": "Our product",
+    "links": [
+     {
+      "url": "https://prezpa.app",
+      "label": "Website and web app"
+     },
+     {
+      "url": "https://play.google.com/store/apps/details?id=com.bbwmultiskills.prezpa",
+      "label": "Google Play"
+     }
+    ],
+    "summary": "Your business profile, prices and work, shared by QR.",
+    "mediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrkk3z-cover-phone.jpg",
+    "mockupFrame": "auto",
+    "summaryAccent": "Clients book on WhatsApp.",
+    "desktopMediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrka27-cover-desktop.jpg"
+   }
+  },
+  {
+   "id": "035d71dc-ea96-4539-9e4d-5b26fca1953d",
+   "project_id": "prezpa",
+   "block_type": "text",
+   "section_label": "The brief",
+   "data": {
+    "body": "Small Nigerian businesses and service providers, such as nail technicians, lash technicians, photographers, cinematographers and installers, sell mostly through WhatsApp and Instagram. Their prices, past work and contact details end up scattered across chats, statuses and DMs. Clients ask “how much?” again and again, and there’s no single, professional link or QR code to share.",
+    "heading": "The brief"
+   }
+  },
+  {
+   "id": "59f44cd7-75ee-4d53-a043-da8ea48a5683",
+   "project_id": "prezpa",
+   "block_type": "list",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "create and manage their profile in the app.",
+      "title": "Business owners"
+     },
+     {
+      "text": "view it in any browser, with no app needed, and book on WhatsApp.",
+      "title": "Their clients"
+     }
+    ],
+    "heading": "Who it’s for"
+   }
+  },
+  {
+   "id": "0b7cc1a1-70d5-41d7-9993-c116db4d2014",
+   "project_id": "prezpa",
+   "block_type": "text",
+   "section_label": "What we built",
+   "data": {
+    "body": "Prezpa gives small businesses one professional home: who they are, what they offer, what it costs and what their work looks like. They share it as a QR code, a link (prezpa.app/u/username) or an NFC card. Their clients open it in any browser and tap one button to book on WhatsApp.",
+    "heading": "What we built"
+   }
+  },
+  {
+   "id": "dc03de4c-2015-4fa0-97b1-642d1d5f22e4",
+   "project_id": "prezpa",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "Then they add services and ₦ prices, portfolio photos (camera or gallery, crop, tag by service), links, and an “Open for bookings” switch.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Welcome: “Your business, one tap away”",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqroede-feature-01-step-01-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Business name and username",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrnh1n-feature-01-step-02-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "“What services do you offer?” (pick up to 3)",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrouf9-feature-01-step-03-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "“Make it recognisable”: logo and cover",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrp6eh-feature-01-step-04-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "“Your WhatsApp number” (+234)",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrpxvz-feature-01-step-05-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Optional links (“you can change these anytime”)",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrqe0o-feature-01-step-06-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "“You’re live!”",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqrqy27-feature-01-step-07-phone.webp"
+     }
+    ],
+    "title": "A business owner sets up one professional home for their business.",
+    "number": "1",
+    "heading": "",
+    "business": ""
+   }
+  },
+  {
+   "id": "bf931033-b58f-41f5-97d5-3cf8db6f30b4",
+   "project_id": "prezpa",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Open the QR code",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqsszte-feature-02-step-01-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Save or share it, copy the link, or write it to an NFC card",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqstlbq-feature-02-step-02-phone.webp"
+     }
+    ],
+    "title": "One QR code, link or NFC card shares the whole business.",
+    "number": "2",
+    "heading": "",
+    "business": ""
+   }
+  },
+  {
+   "id": "8d8c187d-41a7-4d7b-8fa3-235f2f8d3a9c",
+   "project_id": "prezpa",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "Clients can also report a profile.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Scan the QR code or open the link",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqsymnm-feature-03-step-01-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "See the work, services and prices",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqsz4oe-feature-03-step-02-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Tap “Book on WhatsApp”",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqszil9-feature-03-step-03-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "WhatsApp opens with the business",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt00at-feature-03-step-04-phone.webp"
+     }
+    ],
+    "title": "Clients see the work and prices, then book on WhatsApp with one tap, with no app to install.",
+    "number": "3",
+    "heading": "",
+    "business": ""
+   }
+  },
+  {
+   "id": "970e93b3-6563-47cc-b99c-73dcb9cf7ec7",
+   "project_id": "prezpa",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Settings → Support",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt0zji-feature-04-step-01-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Choose a topic",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt1dyy-feature-04-step-02-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Send a message or photo",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt1ljq-feature-04-step-03-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "Support replies from the admin portal",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt1v8j-feature-04-step-04-phone.webp"
+     },
+     {
+      "text": "",
+      "caption": "The owner gets a push notification; tapping it opens the chat",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxqt24w0-feature-04-step-05-phone.webp"
+     }
+    ],
+    "title": "Owners get help inside the app, and know the moment support replies.",
+    "number": "4",
+    "heading": "",
+    "business": ""
+   }
+  },
+  {
+   "id": "acfc728b-ac3f-4f22-a93e-68a63cba1b3d",
+   "project_id": "prezpa",
+   "block_type": "groups",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "Services and prices in Naira (₦)",
+       "Portfolio of up to 12 photos",
+       "WhatsApp, website and social links",
+       "Activity: views, QR scans, WhatsApp taps",
+       "Testimonials and referrals",
+       "Report, block and moderation",
+       "Account management",
+       "Web login",
+       "Light and dark theme"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Also in the app"
+   }
+  },
+  {
+   "id": "5b4d3ee1-6855-4094-82c8-0f20df01def2",
+   "project_id": "prezpa",
+   "block_type": "list",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "throughout.",
+      "title": "₦ pricing"
+     },
+     {
+      "text": "checked against real mobile prefixes, with every format saved the same way.",
+      "title": "+234 WhatsApp numbers"
+     },
+     {
+      "text": "as the booking channel.",
+      "title": "WhatsApp"
+     },
+     {
+      "text": "on every screen.",
+      "title": "One phone-sized layout"
+     },
+     {
+      "text": "The website explains how to get it, and existing users can log in on the web.",
+      "title": "Sign-up in the app."
+     }
+    ],
+    "heading": "Built for how Nigerian businesses work"
+   }
+  },
+  {
+   "id": "d148dcf8-3266-43d6-8f68-348ec9e41188",
+   "project_id": "prezpa",
+   "block_type": "list",
+   "section_label": "The result",
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Live on Google Play in October 2026, about six weeks after development started.",
+      "title": ""
+     },
+     {
+      "text": "The web app, marketing website and admin portal are live at prezpa.app.",
+      "title": ""
+     },
+     {
+      "text": "The first update shipped based on real user feedback: support notifications, fixes for small phones and tablets, and a smaller app.",
+      "title": ""
+     },
+     {
+      "text": "[Numbers to add: profiles created, downloads, QR scans, WhatsApp taps, support chats]",
+      "title": ""
+     }
+    ],
+    "heading": "The result",
+    "showPlaceholders": false
+   }
+  },
+  {
+   "id": "9dd35308-eee5-4751-9e4a-5c6a6da117c1",
+   "project_id": "prezpa",
+   "block_type": "groups",
+   "section_label": "Team",
+   "data": {
+    "intro": "",
+    "groups": [
+     {
+      "items": [
+       "The product for Nigerian small businesses",
+       "The user flows",
+       "The visual system"
+      ],
+      "title": "Product & design"
+     },
+     {
+      "items": [
+       "One codebase for the Android app and the web app",
+       "Photo upload, QR and NFC sharing, and activity tracking",
+       "Live support chat with push notifications"
+      ],
+      "title": "App & web"
+     },
+     {
+      "items": [
+       "Each user can only ever reach their own data",
+       "37 versioned database changes and 20 test files covering permissions and business rules",
+       "Private files served through expiring links"
+      ],
+      "title": "Data & security"
+     },
+     {
+      "items": [
+       "A marketing site edited live from the admin",
+       "An admin portal with two-step sign-in, a live support inbox and a content manager"
+      ],
+      "title": "Admin portal & website"
+     },
+     {
+      "items": [
+       "Shipped to Google Play and handled its quality reviews",
+       "Error monitoring",
+       "Answering users through in-app support"
+      ],
+      "title": "Release & support"
+     }
+    ],
+    "heading": "The team"
+   }
+  },
+  {
+   "id": "0a6ad2bb-eb8f-48b8-8201-342d6eb4aecf",
+   "project_id": "prezpa",
+   "block_type": "text",
+   "section_label": null,
+   "data": {
+    "body": "We used AI pair-programming (Claude Code) to build faster, while owning the product decisions, architecture, reviews, testing on real phones and releases.",
+    "heading": "How we worked"
+   }
+  },
+  {
+   "id": "14ef6362-cd27-486a-929f-7992a5f2d261",
+   "project_id": "prezpa",
+   "block_type": "groups",
+   "section_label": "Built with",
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "Expo & React Native",
+       "Supabase",
+       "Cloudflare",
+       "Vite & React",
+       "Firebase Cloud Messaging",
+       "Sentry"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Built with"
+   }
+  },
+  {
+   "id": "8afb1c84-3755-4ec8-8655-42a6c55e8ccb",
+   "project_id": "zinzool-app",
+   "block_type": "cover",
+   "section_label": null,
+   "data": {
+    "facts": [
+     {
+      "label": "Status",
+      "value": "Live beta"
+     },
+     {
+      "label": "Timeline",
+      "value": "April to December 2026"
+     },
+     {
+      "label": "Platforms",
+      "value": "Web app that installs on phones, tablets and laptops"
+     },
+     {
+      "label": "What we did",
+      "value": "Product, design, engineering, release and support"
+     }
+    ],
+    "label": "Our product",
+    "links": [
+     {
+      "url": "https://zinzool.pages.dev",
+      "label": "Open ZinZool"
+     }
+    ],
+    "summary": "Watch YouTube together in perfect sync, with chat, reactions and voice.",
+    "mediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxwgrqby-cover-phone.jpg",
+    "mockupFrame": "auto",
+    "summaryAccent": "Friends join with just a link.",
+    "desktopMediaUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxwgs6p1-cover-desktop.jpg"
+   }
+  },
+  {
+   "id": "9f7df05c-4209-4d2f-b205-4988b37325b4",
+   "project_id": "zinzool-app",
+   "block_type": "text",
+   "section_label": "The brief",
+   "data": {
+    "body": "Friends who live apart still want to watch things together, but the usual ways fall apart quickly.\n\n- Counting down and pressing play together drifts out of sync within minutes.\n- Sharing a screen over a call looks blurry, lags and often breaks on phones.\n- Many watch-party tools ask everyone to install an extension or create an account, which stops casual guests from joining.",
+    "heading": "The brief"
+   }
+  },
+  {
+   "id": "73d139f0-a72f-4318-be7a-698d2f1a3a3d",
+   "project_id": "zinzool-app",
+   "block_type": "list",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "sign in with Google, pick the video and control playback for everyone.",
+      "title": "Hosts"
+     },
+     {
+      "text": "join from a link or room code with just a name, on any device.",
+      "title": "Friends"
+     },
+     {
+      "text": "answers questions from the in-app support chat through an admin panel.",
+      "title": "Support team"
+     }
+    ],
+    "heading": "Who it’s for"
+   }
+  },
+  {
+   "id": "7451fc59-7d1f-4fa9-96a0-010aa90bb0b2",
+   "project_id": "zinzool-app",
+   "block_type": "text",
+   "section_label": "What we built",
+   "data": {
+    "body": "ZinZool turns any YouTube video into a shared watch night. The host signs in with Google, picks a video and sends an invite link. Friends open it on any phone, tablet or laptop, type a name and land in the room, already in sync. It runs in the browser and installs to the home screen, with no app store and no extension.",
+    "heading": "What we built"
+   }
+  },
+  {
+   "id": "a2456764-d9b5-4e2d-883b-728578d6fb5f",
+   "project_id": "zinzool-app",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "The host picks a YouTube video and starts the session. Every device plays the same moment, and the sync pill shows who's with you.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Paste a YouTube link and name the room",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmawi-feature-01-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhm99b-feature-01-step-01-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "Invite friends with a link or room code",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmd9c-feature-01-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmbx1-feature-01-step-02-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "Start the session when friends are in",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmeiu-feature-01-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmdqf-feature-01-step-03-desktop.webp"
+     },
+     {
+      "text": "If a device falls behind, it catches up on its own.",
+      "caption": "Everyone watches in sync",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmg1i-feature-01-step-04-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmf7o-feature-01-step-04-desktop.webp"
+     }
+    ],
+    "title": "Everyone sees the same moment, on every device.",
+    "number": "1",
+    "heading": "",
+    "business": "A device that falls behind catches up on its own, so nobody has to stop and count down again."
+   }
+  },
+  {
+   "id": "a2a81654-0e26-41e5-9878-1e7b315e7db4",
+   "project_id": "zinzool-app",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Guests never need an account or an app store. A link and a name are enough.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Open the invite link",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmhad-feature-02-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmgqd-feature-02-step-01-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "Type your name",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmi2u-feature-02-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmhop-feature-02-step-02-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "You're in, already in sync",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmklw-feature-02-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmj9n-feature-02-step-03-desktop.webp"
+     }
+    ],
+    "title": "Friends join with just a link and a name.",
+    "number": "2",
+    "heading": "",
+    "business": "No account and no app store, so nothing stands between an invite and a full room."
+   }
+  },
+  {
+   "id": "c4ad5f88-0062-4b56-85eb-fba5f851854d",
+   "project_id": "zinzool-app",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "The room is social, not just a player. Talk, type and react without leaving the video.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Open the chat and reply to a friend",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmn7g-feature-03-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmlub-feature-03-step-01-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "Send a GIF or sticker",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmq0e-feature-03-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmnlw-feature-03-step-02-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "Float a reaction over the video",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxz5f7c2-feature-03-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmrt7-feature-03-step-03-desktop.webp"
+     },
+     {
+      "text": "You join muted.",
+      "caption": "Join voice chat and talk while you watch",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmw5n-feature-03-step-04-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmu41-feature-03-step-04-desktop.webp"
+     }
+    ],
+    "title": "The room feels social, not just a player.",
+    "number": "3",
+    "heading": "",
+    "business": "People can talk, type and react without leaving the video."
+   }
+  },
+  {
+   "id": "8c1c8904-e068-49bc-919e-7f57e8c88310",
+   "project_id": "zinzool-app",
+   "block_type": "flow",
+   "section_label": null,
+   "data": {
+    "note": "",
+    "intro": "Keep the night going: queue videos, take suggestions from guests, and replay or move on when a video ends.",
+    "steps": [
+     {
+      "text": "",
+      "caption": "Add videos to Up next",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmysv-feature-04-step-01-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmx16-feature-04-step-01-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "A guest suggests a video; tap View",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmzoi-feature-04-step-02-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhmzav-feature-04-step-02-desktop.webp"
+     },
+     {
+      "text": "",
+      "caption": "When the video ends, replay it for everyone or play the next one",
+      "imageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhn0nn-feature-04-step-03-phone.webp",
+      "desktopImageUrl": "https://hdmweptpjwgpvjnqdjcx.supabase.co/storage/v1/object/public/media/projects/web/mxxhn03g-feature-04-step-03-desktop.webp"
+     }
+    ],
+    "title": "The night keeps going after the first video.",
+    "number": "4",
+    "heading": "",
+    "business": "Guests can suggest what to watch next, and the host stays in control."
+   }
+  },
+  {
+   "id": "87547da6-c158-4287-98c3-872bf89077d1",
+   "project_id": "zinzool-app",
+   "block_type": "groups",
+   "section_label": null,
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "Captions on the shared player",
+       "Hand control to another person",
+       "Guests request pause, play or skip; the host accepts",
+       "Landscape and full-screen viewing on phones",
+       "Home feed, search and Continue watching",
+       "Import a YouTube playlist into Up next",
+       "Installable PWA with push notifications",
+       "In-app support chat with images both ways",
+       "Admin panel with two-step sign-in",
+       "Account deletion",
+       "Bot protection with Cloudflare Turnstile"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Also in the app"
+   }
+  },
+  {
+   "id": "c3217646-54c9-4743-af96-5d17356213fe",
+   "project_id": "zinzool-app",
+   "block_type": "list",
+   "section_label": "The result",
+   "data": {
+    "intro": "",
+    "items": [
+     {
+      "text": "Launched as a live beta at zinzool.pages.dev.",
+      "title": ""
+     },
+     {
+      "text": "Runs at $0 a month on free hosting plans.",
+      "title": ""
+     },
+     {
+      "text": "Real testers used it for watch nights, and their feedback shipped as fixes within days.",
+      "title": ""
+     }
+    ],
+    "heading": "The result"
+   }
+  },
+  {
+   "id": "f7eb34b5-94d7-4503-a62f-4906cba3f5fb",
+   "project_id": "zinzool-app",
+   "block_type": "groups",
+   "section_label": "Team",
+   "data": {
+    "intro": "",
+    "groups": [
+     {
+      "items": [
+       "Rooms, invites, host controls, chat, reactions and voice",
+       "Layouts for phone, tablet and laptop",
+       "Plain-language messages for every state"
+      ],
+      "title": "Product & design"
+     },
+     {
+      "items": [
+       "One web app that installs like a phone app",
+       "Watch room, chat, floating reactions and voice",
+       "Push notifications"
+      ],
+      "title": "App"
+     },
+     {
+      "items": [
+       "A shared clock that every device follows",
+       "Automatic catch-up when a device falls behind",
+       "Seats kept through refreshes and short signal drops"
+      ],
+      "title": "Real-time engine"
+     },
+     {
+      "items": [
+       "Rounds of testing with real testers",
+       "In-app support chat",
+       "Automated tests before each release"
+      ],
+      "title": "Release & support"
+     }
+    ],
+    "heading": "The team"
+   }
+  },
+  {
+   "id": "3bb33d31-0a77-4cb7-9791-3496f94e9ac6",
+   "project_id": "zinzool-app",
+   "block_type": "text",
+   "section_label": null,
+   "data": {
+    "body": "We used AI pair-programming (Claude Code) to build faster, while owning the product decisions, architecture, reviews and releases. We tested on real phones, tablets and laptops.",
+    "heading": "How we worked"
+   }
+  },
+  {
+   "id": "a70b0d92-b8e6-480e-87e7-96a337f1436a",
+   "project_id": "zinzool-app",
+   "block_type": "groups",
+   "section_label": "Built with",
+   "data": {
+    "intro": "",
+    "style": "chips",
+    "groups": [
+     {
+      "items": [
+       "React & TypeScript",
+       "Tailwind CSS",
+       "Node.js & Express",
+       "Socket.io",
+       "MongoDB",
+       "LiveKit voice",
+       "YouTube player",
+       "Cloudflare Pages",
+       "Render"
+      ],
+      "title": ""
+     }
+    ],
+    "heading": "Built with"
+   }
+  }
+ ],
+ "marquee": [
+  {
+   "label": "Technology"
+  },
+  {
+   "label": "Design"
+  },
+  {
+   "label": "Innovation"
+  },
+  {
+   "label": "Mobile Apps"
+  },
+  {
+   "label": "SaaS Platforms"
+  },
+  {
+   "label": "AI & Automation"
+  },
+  {
+   "label": "Business Systems"
+  },
+  {
+   "label": "Web Applications"
+  }
+ ],
+ "social": [
+  {
+   "id": "d1fb9fb3-564b-4246-bc4a-d109daf2c1ec",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/bbwtech/",
+   "is_enabled": true
+  },
+  {
+   "id": "fafe2be8-4ecd-4ca8-9f81-0181db1b906c",
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@bbwtech",
+   "is_enabled": true
+  },
+  {
+   "id": "b339b5e2-592b-48c7-ba14-0c7030cb420b",
+   "platform": "facebook",
+   "url": "https://www.facebook.com/bbwtech",
+   "is_enabled": true
+  }
+ ],
+ "settings": {
+  "company_details": {
+   "email": "bbwmultiskillsltd@gmail.com",
+   "location": "Ibadan, Nigeria",
+   "whatsapp": "09010851071"
+  },
+  "privacy_policy": {
+   "sections": [
+    {
+     "body": "When you contact BBW Tech Innovations, we may collect your name, business name, email address, WhatsApp number, the type of project, your budget range, and your project details.",
+     "heading": "Information we collect"
+    },
+    {
+     "body": "We use enquiry information to review your request, communicate with you, prepare a proposal where appropriate, and operate and secure our website.",
+     "heading": "How we use information"
+    },
+    {
+     "body": "We use trusted service providers to operate the website and enquiries, including Vercel, Supabase and Resend. They process data only as needed to provide their services.",
+     "heading": "Service providers"
+    },
+    {
+     "body": "We do not sell personal information. We retain enquiry information only for as long as reasonably necessary for communication, record-keeping, legal obligations, and business operations.",
+     "heading": "Sharing and retention"
+    },
+    {
+     "body": "You may ask us to access, correct, or delete personal information we hold about you, subject to applicable law and legitimate business requirements.",
+     "heading": "Your choices"
+    },
+    {
+     "body": "We use essential cookies for website security and sign-in. Optional preference and analytics cookies are used only when you choose to allow them. You can change your cookie preferences at any time from the website footer.",
+     "heading": "Cookies"
+    },
+    {
+     "body": "For privacy questions or requests, email bbwmultiskillsltd@gmail.com.",
+     "heading": "Contact"
+    }
+   ],
+   "lastUpdated": "30 November 2026",
+   "introduction": "This policy explains how BBW Tech Innovations, the technology arm of BBW Multi-Skills Ltd, handles information submitted through this website."
+  }
+ },
+ "packages": []
+}

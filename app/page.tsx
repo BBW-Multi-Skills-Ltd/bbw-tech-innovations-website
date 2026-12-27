@@ -43,7 +43,7 @@ export default async function HomePage() {
   const whatsapp = whatsappLink(companyDetails.whatsapp)
 
   return (
-    <HomeShell intakeOptions={intakeOptions}>
+    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <main>
         <BrandHero whatsapp={whatsapp} />

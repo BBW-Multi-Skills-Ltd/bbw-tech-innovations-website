@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase/browser'
  * see visible packages only (Row Level Security); the admin's signed-in client
  * sees and writes all of them (CMS owners, admins and editors).
  */
-type Row = { id: string; name: string; description: string; items: unknown; price: string; button_text: string | null; button_link: string | null; sort_order: number; is_published: boolean }
+export type PackageRow = { id: string; name: string; description: string; items: unknown; price: string; button_text: string | null; button_link: string | null; sort_order: number; is_published: boolean }
 
 const TABLE = 'service_packages'
 const client = (): SupabaseClient => {
@@ -15,7 +15,7 @@ const client = (): SupabaseClient => {
   return supabase
 }
 
-const fromRow = (row: Row): ServicePackage => ({
+export const packageFromRow = (row: PackageRow): ServicePackage => ({
   id: row.id,
   name: row.name,
   description: row.description ?? '',
@@ -40,7 +40,7 @@ const toRow = (pkg: ServicePackage) => ({
 export async function fetchPackages(db: SupabaseClient = client()): Promise<ServicePackage[]> {
   const { data, error } = await db.from(TABLE).select('*').order('sort_order').order('created_at')
   if (error) throw error
-  return (data as Row[]).map(fromRow)
+  return (data as PackageRow[]).map(packageFromRow)
 }
 
 /** Adds (no id yet) or updates a package. New ones go last. */
@@ -49,7 +49,7 @@ export async function savePackage(pkg: ServicePackage, sortOrder: number): Promi
   const query = pkg.id ? client().from(TABLE).update(row).eq('id', pkg.id) : client().from(TABLE).insert(row)
   const { data, error } = await query.select('*').single()
   if (error) throw error
-  return fromRow(data as Row)
+  return packageFromRow(data as PackageRow)
 }
 
 export async function deletePackage(id: string) {

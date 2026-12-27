@@ -8,8 +8,8 @@ import { supabase } from '@/lib/supabase/browser'
 import { externalUrl } from '@/lib/urls'
 import { isCombined, isProjectType, legacyFields, projectTypeOf } from '@/lib/project-types'
 
-type ProjectRow = Record<string, unknown> & { id: string }
-type ReviewRow = { project_id: string; quote: string; client_name: string; client_role: string | null; source: ClientReview['source'] | null }
+export type ProjectRow = Record<string, unknown> & { id: string }
+export type ReviewRow = { project_id: string; quote: string; client_name: string; client_role: string | null; source: ClientReview['source'] | null }
 type ArmRow = { id: string; name: string; role: string; status: BusinessArm['status']; website_url: string | null }
 
 // Reads take an optional client so server pages can pass their own (lib/site-content.ts).
@@ -56,6 +56,11 @@ const toRow = (project: Project, sortOrder: number) => {
   }
 }
 
+export function projectsFromRows(projects: ProjectRow[], reviewRows: ReviewRow[]) {
+  const reviews = new Map(reviewRows.map(review => [review.project_id, review]))
+  return projects.map(project => fromRow(project, reviews.get(project.id)))
+}
+
 export async function fetchProjects(publishedOnly = true, db: SupabaseClient = client()) {
   let query = db.from('projects').select('*').order('sort_order')
   if (publishedOnly) query = query.eq('is_published', true)
@@ -72,8 +77,7 @@ export async function fetchProjects(publishedOnly = true, db: SupabaseClient = c
   if (publishedOnly) reviewQuery = reviewQuery.eq('is_published', true)
   const { data: reviewData, error: reviewError } = await reviewQuery
   if (reviewError) throw reviewError
-  const reviews = new Map((reviewData as ReviewRow[]).map(review => [review.project_id, review]))
-  return projects.map(project => fromRow(project, reviews.get(project.id)))
+  return projectsFromRows(projects, reviewData as ReviewRow[])
 }
 
 export async function saveProject(project: Project, sortOrder = 0) {

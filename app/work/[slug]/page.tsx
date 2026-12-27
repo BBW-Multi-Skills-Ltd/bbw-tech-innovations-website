@@ -6,6 +6,7 @@ import HomeShell from '@/components/home/HomeShell'
 import { getIntakeOptions } from '@/lib/bbwflow/intake'
 import { getCaseStudy, getCaseStudySlugs } from '@/lib/case-studies/data'
 import { shownText } from '@/lib/case-studies/text'
+import { getSiteContent } from '@/lib/site-content'
 
 // Unknown slugs wait for the full render, so notFound() sends a real 404.
 export const ensureStatic = 'navigation'
@@ -30,9 +31,9 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
 }
 
 export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'>) {
-  const intakeOptions = await getIntakeOptions()
+  const [intakeOptions, { companyDetails }] = await Promise.all([getIntakeOptions(), getSiteContent()])
   return (
-    <HomeShell intakeOptions={intakeOptions}>
+    <HomeShell intakeOptions={intakeOptions} contact={{ whatsapp: companyDetails.whatsapp, email: companyDetails.email }}>
       <main>
         {/* The slug is read inside Suspense, so a click shows the page frame at once. */}
         <Suspense fallback={<CaseStudySkeleton />}>

@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from 'next/cache'
 import type { Project } from '@/lib/data/projects'
 import { CONTENT_TAG, getSiteContent } from '@/lib/site-content'
 import { publicSupabase } from '@/lib/supabase/public'
+import { snapshotBlocks } from '@/lib/content-snapshot'
 import { bundledBlocks } from './bundled'
 import { blocksFromProject } from './from-project'
 import type { Block } from './types'
@@ -28,17 +29,18 @@ export async function getCaseStudySlugs(): Promise<string[]> {
   return (await caseStudyProjects()).map(project => project.id)
 }
 
-/** The project's stored, published blocks in order (empty when it has none, or on an error). */
+/** The project's stored, published blocks in order (empty when it has none); the last saved copy when the database can't be reached. */
 async function storedBlocks(projectId: string): Promise<{ blocks: Block[]; reached: boolean }> {
   const db = publicSupabase()
-  if (!db) return { blocks: [], reached: false }
+  const lastSaved = { blocks: snapshotBlocks(projectId), reached: false }
+  if (!db) return lastSaved
   const { data, error } = await db
     .from('case_study_blocks')
     // public_data: the block's data without diagram drawings (fetched separately from /diagrams/[id]).
     .select('id, block_type, section_label, data:public_data')
     .eq('project_id', projectId)
     .order('display_order', { ascending: true })
-  if (error || !data) return { blocks: [], reached: false }
+  if (error || !data) return lastSaved
   return {
     reached: true,
     blocks: data.map(row => ({ id: row.id, type: row.block_type, sectionLabel: row.section_label ?? null, data: row.data }) as Block),

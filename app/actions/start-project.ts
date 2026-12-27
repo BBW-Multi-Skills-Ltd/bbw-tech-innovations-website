@@ -6,6 +6,7 @@ import { optionLabel } from '@/lib/bbwflow/options'
 import { foreignBudget, GUIDANCE } from '@/lib/budgets'
 import { INTERNATIONAL } from '@/lib/phone'
 import { allowEnquiry } from '@/lib/rate-limit'
+import { getSiteContent } from '@/lib/site-content'
 
 /**
  * "Start a project": sends the enquiry to BBWFlow (a lead with its project
@@ -24,7 +25,8 @@ export type StartProjectInput = Record<StartProjectField, string> & {
 }
 
 export type StartProjectResult =
-  | { status: 'sent'; briefUrl: string | null; emailed: boolean }
+  /** delayed: the database was down, so it was only emailed to us. */
+  | { status: 'sent'; briefUrl: string | null; emailed: boolean; delayed?: boolean }
   | { status: 'invalid'; fieldErrors: Partial<Record<StartProjectField, string>>; contactMissing: boolean }
   | { status: 'limited' }
   | { status: 'failed' }
@@ -57,6 +59,37 @@ async function saveFallback(input: { name: string; email: string; phone: string;
     return response.ok
   } catch (error) {
     console.error('Fallback enquiry unreachable', { reason: error instanceof Error ? error.name : 'unknown' })
+    return false
+  }
+}
+
+/**
+ * The last resort, when Supabase is paused or down (its email function is down
+ * with it): email the enquiry to ourselves from here. Needs RESEND_API_KEY in
+ * the server's env; without it the form offers WhatsApp instead.
+ */
+async function emailDirectly(input: { name: string; email: string; message: string }, idempotencyKey: string) {
+  const key = process.env.RESEND_API_KEY?.trim()
+  if (!key) return false
+  try {
+    const { companyDetails } = await getSiteContent()
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+      body: JSON.stringify({
+        from: 'BBW Tech Website <enquiries@bbwtechinnovation.com>',
+        to: [companyDetails.email],
+        ...(input.email.includes('@') ? { reply_to: input.email } : {}),
+        subject: `New BBW Tech enquiry from ${input.name.replace(/\s+/g, ' ')} (sent while the database was down)`,
+        text: `This enquiry is NOT in the admin: the database could not be reached.\n\nName: ${input.name}\nEmail: ${input.email || 'not given'}\n${input.message}`,
+      }),
+      signal: AbortSignal.timeout(8000),
+      cache: 'no-store',
+    })
+    if (!response.ok) console.error('Direct enquiry email failed', { status: response.status })
+    return response.ok
+  } catch (error) {
+    console.error('Direct enquiry email unreachable', { reason: error instanceof Error ? error.name : 'unknown' })
     return false
   }
 }
@@ -125,5 +158,7 @@ export async function startProject(raw: StartProjectInput): Promise<StartProject
     input.message,
   ].filter(line => line !== null).join('\n')
   const saved = await saveFallback({ name: input.name, email: input.email, phone: input.whatsapp, message })
-  return saved ? { status: 'sent', briefUrl: null, emailed: false } : { status: 'failed' }
+  if (saved) return { status: 'sent', briefUrl: null, emailed: false }
+  const mailed = await emailDirectly({ name: input.name, email: input.email, message }, idempotencyKey)
+  return mailed ? { status: 'sent', briefUrl: null, emailed: false, delayed: true } : { status: 'failed' }
 }

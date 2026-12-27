@@ -1,23 +1,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { startProject, type StartProjectField } from '@/app/actions/start-project'
 import { CloseButton, ContactIntro } from '@/components/contact/ContactIntro'
+import ContactOutage from '@/components/contact/ContactOutage'
 import ContactSuccess from '@/components/contact/ContactSuccess'
 import { BudgetField, PhoneField, ProjectMessageField, SelectField, TextField } from '@/components/contact/StartProjectFields'
 import { useDialogFocus } from '@/components/ui/useDialogFocus'
-import type { IntakeOptions } from '@/lib/bbwflow/options'
+import { optionLabel, type IntakeOptions } from '@/lib/bbwflow/options'
 import { budgetOptions, currencyFor, type Currency } from '@/lib/budgets'
 import { DEFAULT_COUNTRY } from '@/lib/data/countries'
 import { toInternational } from '@/lib/phone'
+import { whatsappLink } from '@/lib/whatsapp'
 
-interface ContactFormProps { open: boolean; onClose: () => void; options: IntakeOptions }
+/** Where a visitor can still reach us when the form can't send. */
+export type ContactDetails = { whatsapp?: string; email: string }
+
+interface ContactFormProps { open: boolean; onClose: () => void; options: IntakeOptions; contact: ContactDetails }
 
 type Values = Record<StartProjectField, string>
 type Errors = Partial<Record<StartProjectField, string>>
-type Sent = { briefUrl: string | null; emailed: boolean }
+type Sent = { briefUrl: string | null; emailed: boolean; delayed?: boolean }
 
 const empty: Values = { name: '', businessName: '', email: '', whatsapp: '', projectType: '', budget: '', message: '' }
 const CONTACT_MISSING = 'Add an email address or a WhatsApp number.'
-const SEND_FAILED = 'We could not send your enquiry. Please try again.'
+const NOT_REACHED = 'We could not send your request. Check your internet connection and try again.'
 const PHONE_WRONG = 'Check this number and its country code.'
 const SLIDE_MS = 320
 const LIMITED = 'Too many enquiries from this device. Please try again in a few minutes.'
@@ -29,10 +34,12 @@ const LIMITED = 'Too many enquiries from this device. Please try again in a few 
  * kept while the visitor retries the same answers and replaced as soon as
  * they change anything, so a retry never creates a second lead.
  */
-export default function ContactForm({ open, onClose, options }: ContactFormProps) {
+export default function ContactForm({ open, onClose, options, contact }: ContactFormProps) {
   const [values, setValues] = useState<Values>(empty)
   const [errors, setErrors] = useState<Errors>({})
   const [formError, setFormError] = useState('')
+  // Our side is down: the form offers WhatsApp and email with the same answers.
+  const [outage, setOutage] = useState(false)
   const [sent, setSent] = useState<Sent | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [trap, setTrap] = useState('')
@@ -81,6 +88,7 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
       return next
     })
     setFormError('')
+    setOutage(false)
   }
 
   const changeCurrency = (next: Currency) => {
@@ -109,19 +117,35 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
       return
     }
     submissionKey.current ??= crypto.randomUUID()
-    setIsSubmitting(true); setFormError('')
+    setIsSubmitting(true); setFormError(''); setOutage(false)
     try {
       const result = await startProject({ ...values, whatsapp, website: trap, idempotencyKey: submissionKey.current, pageUrl: window.location.href })
-      if (result.status === 'sent') setSent({ briefUrl: result.briefUrl, emailed: result.emailed })
+      if (result.status === 'sent') setSent({ briefUrl: result.briefUrl, emailed: result.emailed, delayed: result.delayed })
       else if (result.status === 'invalid') {
         setErrors(result.contactMissing ? { ...result.fieldErrors, email: CONTACT_MISSING, whatsapp: CONTACT_MISSING } : result.fieldErrors)
-      } else setFormError(result.status === 'limited' ? LIMITED : SEND_FAILED)
+      } else if (result.status === 'limited') setFormError(LIMITED)
+      else setOutage(true)
     } catch {
-      setFormError(SEND_FAILED)
+      setFormError(NOT_REACHED)
     } finally {
       setIsSubmitting(false)
     }
   }
+
+  const budgets = budgetOptions(currency, options.budgets)
+  // The same answers, ready to send another way (short enough for a link).
+  const summary = outage ? [
+    "Hello BBW Tech, I'd like to book a consultation.",
+    '',
+    `Name: ${values.name}`,
+    values.businessName ? `Business: ${values.businessName}` : null,
+    values.email ? `Email: ${values.email}` : null,
+    values.whatsapp ? `WhatsApp: ${toInternational(values.whatsapp, country) ?? values.whatsapp}` : null,
+    `I need: ${optionLabel(needs, values.projectType)}`,
+    `Budget: ${optionLabel(budgets, values.budget)}`,
+    '',
+    values.message,
+  ].filter(line => line !== null).join('\n').slice(0, 1800) : ''
 
   return (
     <div
@@ -136,7 +160,7 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
       <CloseButton onClose={handleClose} />
       <div className="mx-auto grid min-h-full w-full max-w-[1200px] content-start gap-10 px-5 pt-20 pb-12 min-[640px]:px-10 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:content-center min-[960px]:gap-20">
         <ContactIntro />
-        {sent ? <ContactSuccess briefUrl={sent.briefUrl} emailed={sent.emailed} /> : (
+        {sent ? <ContactSuccess briefUrl={sent.briefUrl} emailed={sent.emailed} delayed={sent.delayed} /> : (
           <form onSubmit={submit}>
             <div className="grid gap-x-8 gap-y-5 min-[640px]:grid-cols-2">
               <TextField name="name" label="Full Name" value={values.name} onChange={update('name')} error={errors.name} placeholder="Your full name" autoComplete="name" required minLength={2} maxLength={120} />
@@ -147,7 +171,7 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
             <p className="mt-3 text-[12px] text-bbw-muted">Give us an email address or a WhatsApp number (at least one).</p>
             <div className="mt-6 mb-7 grid gap-x-8 gap-y-5 min-[640px]:grid-cols-2">
               <SelectField name="projectType" label="What do you need?" value={values.projectType} onChange={update('projectType')} options={needs} error={errors.projectType} />
-              <BudgetField currency={currency} onCurrencyChange={changeCurrency} value={values.budget} onChange={update('budget')} options={budgetOptions(currency, options.budgets)} error={errors.budget} />
+              <BudgetField currency={currency} onCurrencyChange={changeCurrency} value={values.budget} onChange={update('budget')} options={budgets} error={errors.budget} />
             </div>
             <ProjectMessageField value={values.message} onChange={update('message')} error={errors.message} />
             {/* Spam trap: hidden from people and screen readers; bots fill it in. */}
@@ -155,8 +179,9 @@ export default function ContactForm({ open, onClose, options }: ContactFormProps
               <label>Website<input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={event => setTrap(event.target.value)} /></label>
             </div>
             {formError && <p role="alert" className="mt-5 text-[13px] text-[#ef4444]">{formError}</p>}
+            {outage && <ContactOutage whatsapp={whatsappLink(contact.whatsapp, summary)} email={contact.email} summary={summary} />}
             <button type="submit" disabled={isSubmitting} className="mt-6 w-full cursor-pointer rounded-md border-0 bg-bbw-accent p-[15px] text-[15px] font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50">
-              {isSubmitting ? 'Sending…' : 'Request a Consultation →'}
+              {isSubmitting ? 'Sending…' : outage ? 'Try sending again' : 'Request a Consultation →'}
             </button>
           </form>
         )}

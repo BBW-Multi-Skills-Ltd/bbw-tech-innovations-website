@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --env-file-if-exists=.env.local scripts/snapshot-content.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
